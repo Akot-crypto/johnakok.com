@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Economics | Junub Cattle Dealership</title>
+
+    <link rel="stylesheet" href="economics.css">
+    <script src="economics.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-name">JUNUB CATTLE</span>
+                <span class="brand-subtitle">DEALERSHIP · CLOUD ECONOMICS</span>
+            </a>
+
+            <nav>
+                <a href="index.html">Marketplace</a>
+                <a href="admin.html">Administration</a>
+                <a href="#simulator">Cost Simulator</a>
+                <a href="#methodology">Methodology</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard introduction -->
+
+        <section class="hero">
+            <p class="eyebrow">CLOUD COMPUTING · BUSINESS ECONOMICS</p>
+
+            <h1>Cloud economics and infrastructure analysis</h1>
+
+            <p class="hero-description">
+                Evaluate the financial implications of cloud computing,
+                compare infrastructure investment alternatives, and explore
+                the economic benefits of scalable digital services for
+                Junub Cattle Dealership.
+            </p>
+
+            <span class="demo-label">
+                Academic simulation · ECON 3270
+            </span>
+        </section>
+
+
+        <!-- Key economic indicators -->
+
+        <section class="dashboard-section">
+
+            <h2>Key economic indicators</h2>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card featured">
+                    <p>Estimated annual savings</p>
+                    <h3 id="annualSavings">$0.00</h3>
+                    <small>Traditional cost minus cloud cost</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Traditional annual cost</p>
+                    <h3 id="traditionalAnnual">$0.00</h3>
+                    <small>First-year infrastructure expenditure</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Cloud annual cost</p>
+                    <h3 id="cloudAnnual">$0.00</h3>
+                    <small>First-year cloud expenditure</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Infrastructure cost reduction</p>
+                    <h3 id="costReduction">0%</h3>
+                    <small>First-year percentage savings</small>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- Interactive cost simulator -->
+
+        <section id="simulator" class="dashboard-section">
+
+            <p class="eyebrow">INTERACTIVE ECONOMIC MODEL</p>
+
+            <h2>Infrastructure cost simulator</h2>
+
+            <p>
+                Adjust the assumptions below to evaluate different
+                infrastructure investment scenarios.
+                All monetary inputs are expressed in USD.
+            </p>
+
+            <div class="comparison-grid">
+
+                <!-- Traditional infrastructure -->
+
+                <article class="panel">
+
+                    <h3>Traditional infrastructure</h3>
+
+                    <p>
+                        Infrastructure owned and maintained directly
+                        by the dealership.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="serverCost">
+                            Initial server and hardware investment
+                        </label>
+
+                        <input type="number" id="serverCost"
+                               value="5000" min="0" step="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="installationCost">
+                            Installation and setup cost
+                        </label>
+
+                        <input type="number" id="installationCost"
+                               value="1000" min="0" step="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="maintenanceCost">
+                            Monthly maintenance cost
+                        </label>
+
+                        <input type="number" id="maintenanceCost"
+                               value="200" min="0" step="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="electricityCost">
+                            Monthly electricity and cooling
+                        </label>
+
+                        <input type="number" id="electricityCost"
+                               value="100" min="0" step="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="staffCost">
+                            Monthly technical support cost
+                        </label>
+
+                        <input type="number" id="staffCost"
+                               value="200" min="0" step="10">
+                    </div>
+
+                </article>
+
+
+                <!-- Cloud infrastructure -->
+
+                <article class="panel">
+
+                    <h3>Cloud infrastructure</h3>
+
+                    <p>
+                        Managed infrastructure using cloud-based
+                        hosting, authentication and database services.
+                    </p>
+
+                    <div class="input-group">
+                        <label for="cloudSetup">
+                            Initial cloud setup cost
+                        </label>
+
+                        <input type="number" id="cloudSetup"
+                               value="0" min="0" step="50">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hostingCost">
+                            Monthly cloud hosting cost
+                        </label>
+
+                        <input type="number" id="hostingCost"
+                               value="20" min="0" step="5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="databaseCost">
+                            Monthly database and storage cost
+                        </label>
+
+                        <input type="number" id="databaseCost"
+                               value="30" min="0" step="5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bandwidthCost">
+                            Monthly bandwidth and network cost
+                        </label>
+
+                        <input type="number" id="bandwidthCost"
+                               value="20" min="0" step="5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cloudSupport">
+                            Monthly cloud support and operations
+                        </label>
+
+                        <input type="number" id="cloudSupport"
+                               value="130" min="0" step="10">
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="button-group">
+
+                <button id="calculateBtn" type="button">
+                    Calculate economic impact
+                </button>
+
+                <button id="resetBtn" type="button"
+                        class="secondary-button">
+                    Reset assumptions
+                </button>
+
+                <button id="downloadBtn" type="button"
+                        class="secondary-button">
+                    Download economic report
+                </button>
+
+            </div>
+
+            <p id="calculationStatus" role="status"></p>
+
+        </section>
+
+
+        <!-- Capital expenditure and operating expenditure -->
+
+        <section class="dashboard-section">
+
+            <h2>CAPEX versus OPEX</h2>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+                    <p>Traditional initial investment</p>
+                    <h3 id="traditionalCapex">$0.00</h3>
+                    <small>Upfront infrastructure expenditure</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Cloud initial investment</p>
+                    <h3 id="cloudCapex">$0.00</h3>
+                    <small>Initial setup expenditure</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Traditional monthly OPEX</p>
+                    <h3 id="traditionalOpex">$0.00</h3>
+                    <small>Recurring operating expenditure</small>
+                </article>
+
+                <article class="metric-card">
+                    <p>Cloud monthly OPEX</p>
+                    <h3 id="cloudOpex">$0.00</h3>
+                    <small>Recurring cloud expenditure</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Total cost of ownership -->
+
+        <section class="dashboard-section">
+
+            <p class="eyebrow">LONG-TERM INVESTMENT ANALYSIS</p>
+
+            <h2>Three-year total cost of ownership</h2>
+
+            <div class="metrics-grid three-columns">
+
+                <article class="metric-card">
+                    <p>Traditional three-year TCO</p>
+                    <h3 id="traditionalTco">$0.00</h3>
+                </article>
+
+                <article class="metric-card">
+                    <p>Cloud three-year TCO</p>
+                    <h3 id="cloudTco">$0.00</h3>
+                </article>
+
+                <article class="metric-card featured">
+                    <p>Three-year cumulative savings</p>
+                    <h3 id="threeYearSavings">$0.00</h3>
+                </article>
+
+            </div>
+
+            <article class="panel chart-panel">
+
+                <h3>Cumulative infrastructure expenditure</h3>
+
+                <p>
+                    Comparison of initial investment and recurring
+                    expenditure over three years.
+                </p>
+
+                <div id="tcoChart"></div>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Annual cost comparison</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Traditional</th>
+                                <th>Cloud</th>
+                                <th>Cumulative savings</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tcoTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Scalability and economies of scale -->
+
+        <section class="dashboard-section">
+
+            <p class="eyebrow">SCALABILITY · UNIT ECONOMICS</p>
+
+            <h2>Customer growth and economies of scale</h2>
+
+            <article class="panel">
+
+                <div class="comparison-grid">
+
+                    <div class="input-group">
+                        <label for="customerVolume">
+                            Monthly active customers
+                        </label>
+
+                        <input type="number" id="customerVolume"
+                               value="1000" min="1" step="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="variableCost">
+                            Additional cloud cost per customer ($)
+                        </label>
+
+                        <input type="number" id="variableCost"
+                               value="0.02" min="0" step="0.01">
+                    </div>
+
+                </div>
+
+                <div class="metrics-grid three-columns">
+
+                    <article class="metric-card">
+                        <p>Modeled monthly cloud cost</p>
+                        <h3 id="scaledCloudCost">$0.00</h3>
+                    </article>
+
+                    <article class="metric-card">
+                        <p>Traditional cost per customer</p>
+                        <h3 id="traditionalUnitCost">$0.00</h3>
+                    </article>
+
+                    <article class="metric-card">
+                        <p>Cloud cost per customer</p>
+                        <h3 id="cloudUnitCost">$0.00</h3>
+                    </article>
+
+                </div>
+
+                <h3>Customer growth scenarios</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Monthly customers</th>
+                                <th>Traditional monthly cost</th>
+                                <th>Cloud monthly cost</th>
+                                <th>Cloud cost per customer</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="growthTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Break-even analysis -->
+
+        <section class="dashboard-section">
+
+            <h2>Break-even analysis</h2>
+
+            <div class="comparison-grid">
+
+                <article class="panel">
+
+                    <h3>Infrastructure cost crossover</h3>
+
+                    <div id="breakEvenTime" class="large-result">
+                        Not calculated
+                    </div>
+
+                    <p id="breakEvenExplanation">
+                        Calculate the model to identify whether
+                        cumulative infrastructure costs intersect.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Monthly customer cost crossover</h3>
+
+                    <div id="breakEvenCustomers" class="large-result">
+                        Not calculated
+                    </div>
+
+                    <p id="customerBreakEvenExplanation">
+                        Estimate the customer volume at which monthly
+                        cloud and traditional operating costs are equal.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Economic interpretation -->
+
+        <section class="dashboard-section">
+
+            <p class="eyebrow">ECONOMIC THEORY AND APPLICATION</p>
+
+            <h2>Economic benefits of cloud adoption</h2>
+
+            <div class="comparison-grid">
+
+                <article class="panel">
+                    <h3>Lower barriers to entry</h3>
+
+                    <p>
+                        Cloud computing can reduce the upfront capital
+                        required to establish a digital business,
+                        allowing entrepreneurs to allocate more
+                        resources toward core business activities.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>Economies of scale</h3>
+
+                    <p>
+                        Shared infrastructure and managed services can
+                        distribute fixed costs across many users,
+                        potentially reducing average infrastructure
+                        costs as customer demand increases.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>Elasticity and scalability</h3>
+
+                    <p>
+                        Cloud resources can expand or contract with
+                        demand, reducing the need to purchase excess
+                        infrastructure capacity in advance.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>Opportunity cost</h3>
+
+                    <p>
+                        Capital not committed to physical servers
+                        can potentially be invested in livestock,
+                        transportation, market expansion and
+                        customer acquisition.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>Transaction cost reduction</h3>
+
+                    <p>
+                        Digital marketplaces and centralized records
+                        can reduce information, communication and
+                        administrative costs between buyers and sellers.
+                    </p>
+                </article>
+
+                <article class="panel">
+                    <h3>Financial flexibility</h3>
+
+                    <p>
+                        Usage-based cloud services can align portions
+                        of infrastructure expenditure with business
+                        activity rather than requiring large upfront
+                        investments.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Methodology -->
+
+        <section id="methodology" class="dashboard-section">
+
+            <h2>Model methodology and assumptions</h2>
+
+            <article class="panel">
+
+                <h3>Economic formulas</h3>
+
+                <div class="formula">
+                    Traditional initial cost =
+                    Hardware investment + Installation cost
+                </div>
+
+                <div class="formula">
+                    Annual cost =
+                    Initial cost + (Monthly operating cost × 12)
+                </div>
+
+                <div class="formula">
+                    Total cost of ownership =
+                    Initial cost + (Monthly operating cost × Months)
+                </div>
+
+                <div class="formula">
+                    Cost savings =
+                    Traditional cost − Cloud cost
+                </div>
+
+                <div class="formula">
+                    Cost reduction (%) =
+                    (Cost savings ÷ Traditional cost) × 100
+                </div>
+
+                <div class="formula">
+                    Average cost per customer =
+                    Monthly operating cost ÷ Monthly customers
+                </div>
+
+                <div class="formula">
+                    Scaled cloud cost =
+                    Base monthly cloud cost +
+                    (Customers × Variable cost per customer)
+                </div>
+
+                <div class="formula">
+                    Customer cost crossover =
+                    (Traditional monthly cost − Base cloud monthly cost)
+                    ÷ Variable cost per customer
+                </div>
+
+                <h3>Model limitations</h3>
+
+                <ul>
+                    <li>
+                        All default costs are hypothetical academic
+                        assumptions, not actual dealership expenses.
+                    </li>
+
+                    <li>
+                        The model does not represent official Google
+                        Cloud or Firebase pricing.
+                    </li>
+
+                    <li>
+                        Traditional infrastructure costs are assumed
+                        constant within the modeled capacity range.
+                    </li>
+
+                    <li>
+                        The three-year baseline model assumes constant
+                        monthly costs and excludes additional
+                        customer-based variable charges.
+                    </li>
+
+                    <li>
+                        Inflation, depreciation, taxes, hardware
+                        replacement and discount rates are excluded.
+                    </li>
+
+                    <li>
+                        Actual cloud expenses depend on service usage,
+                        region, pricing plans and operational requirements.
+                    </li>
+
+                    <li>
+                        Initial setup expenditure is treated as an
+                        upfront economic cost, not a formal accounting
+                        classification.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </section>
+
+        <section class="disclaimer">
+
+            <strong>Academic demonstration only</strong>
+
+            <p>
+                This dashboard was developed to demonstrate the
+                economic principles of cloud computing through
+                Junub Cattle Dealership. All financial projections
+                are simulated and do not represent actual business
+                revenue, expenses or investment advice.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>Junub Cattle Dealership · Cloud Economics</p>
+
+        <p>ECON 3270 · Academic Cloud Computing Project</p>
+
+        <a href="index.html">Return to marketplace</a>
+
+    </footer>
+
+</body>
+</html>
