@@ -1,11 +1,18 @@
-// ======================================================
-// JUNUB CATTLE DEALERSHIP
-// ECON 3270 FINAL PROJECT
-// Administration Portal and Cloud Management
-// ======================================================
 
-import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+/* ======================================================
+   JUNUB CATTLE DEALERSHIP
+   ECON 3270 FINAL PROJECT
+   Administration and Financial Analytics
+   ====================================================== */
+
+import {
+    renderAnalytics,
+    downloadFinancialReport
+} from "./analytics.js";
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 
 import {
     initializeAuth,
@@ -37,27 +44,25 @@ const firebaseConfig = {
     appId: "1:314004039852:web:d670b11f9308f1f9699709"
 };
 
-// Authorized administrator
 const ADMIN_UID = "QWCJgpkGuKcuCkhDHuoALSzAXkv1";
 
-// Initialize a separate administrator application
+// ======================================================
+// INITIALIZE FIREBASE
+// ======================================================
+
 const app = initializeApp(
     firebaseConfig,
     "junub-admin"
 );
 
-// Keep administrator authentication separate
-// from the customer's anonymous authentication
 const auth = initializeAuth(app, {
     persistence: inMemoryPersistence
 });
 
 const db = getFirestore(app);
 
-// HTML element shortcut
 const $ = id => document.getElementById(id);
 
-// Application state
 let allOrders = [];
 let loading = false;
 let updating = false;
@@ -68,26 +73,22 @@ let sessionVersion = 0;
 // ======================================================
 
 function isAdministrator(user) {
-
     return Boolean(
         user && user.uid === ADMIN_UID
     );
 }
 
 // ======================================================
-// STATUS MESSAGE HELPERS
+// STATUS MESSAGES
 // ======================================================
 
 function setLoginStatus(message, type = "") {
-
     $("loginStatus").textContent = message;
     $("loginStatus").className = type;
 }
 
 function setAdminStatus(message, type = "") {
-
     $("adminStatus").textContent = message;
-
     $("adminStatus").className =
         "connection-status " + type;
 }
@@ -106,9 +107,7 @@ $("loginForm").addEventListener(
         const password = $("adminPassword").value;
 
         $("loginButton").disabled = true;
-
-        $("loginButton").textContent =
-            "Signing in...";
+        $("loginButton").textContent = "Signing in...";
 
         setLoginStatus(
             "Connecting to Firebase Authentication..."
@@ -149,7 +148,6 @@ $("loginForm").addEventListener(
         } finally {
 
             $("adminPassword").value = "";
-
             $("loginButton").disabled = false;
 
             $("loginButton").textContent =
@@ -183,7 +181,7 @@ $("logoutButton").onclick = async () => {
 };
 
 // ======================================================
-// MONITOR AUTHENTICATION
+// AUTHENTICATION STATE MANAGEMENT
 // ======================================================
 
 onAuthStateChanged(auth, user => {
@@ -193,9 +191,7 @@ onAuthStateChanged(auth, user => {
     if (isAdministrator(user)) {
 
         $("loginSection").hidden = true;
-
         $("adminDashboard").hidden = false;
-
         $("logoutButton").hidden = false;
 
         $("adminIdentity").textContent =
@@ -205,21 +201,23 @@ onAuthStateChanged(auth, user => {
 
     } else {
 
-        // Remove previously loaded customer information
         allOrders = [];
 
         $("adminOrders").replaceChildren();
-
         $("adminOrderCount").textContent = "";
-
         $("adminIdentity").textContent = "";
 
         updateStatistics([]);
 
+        // Clear financial information on logout
+        renderAnalytics([]);
+
+        if (financialDownloadButton) {
+            financialDownloadButton.disabled = true;
+        }
+
         $("loginSection").hidden = false;
-
         $("adminDashboard").hidden = true;
-
         $("logoutButton").hidden = true;
 
         if (user) {
@@ -235,7 +233,7 @@ onAuthStateChanged(auth, user => {
 });
 
 // ======================================================
-// FORMAT FIRESTORE DATES
+// FORMAT FIRESTORE TIMESTAMPS
 // ======================================================
 
 function formatDate(timestamp) {
@@ -307,14 +305,18 @@ async function getAllOrders() {
         }));
 
     const orders = [
+
         ...herdOrders,
+
         ...wholesaleOrders
+
     ];
 
-    // Sort newest inquiries first
+    // Sort inquiries from newest to oldest
     orders.sort((a, b) =>
 
         (b.createdAt?.toMillis() || 0) -
+
         (a.createdAt?.toMillis() || 0)
 
     );
@@ -323,7 +325,7 @@ async function getAllOrders() {
 }
 
 // ======================================================
-// DASHBOARD STATISTICS
+// UPDATE ADMINISTRATION STATISTICS
 // ======================================================
 
 function updateStatistics(orders) {
@@ -363,7 +365,7 @@ function updateStatistics(orders) {
 }
 
 // ======================================================
-// LOAD ADMINISTRATIVE DASHBOARD
+// LOAD ADMINISTRATION AND FINANCIAL DASHBOARD
 // ======================================================
 
 async function loadAdminDashboard() {
@@ -393,7 +395,6 @@ async function loadAdminDashboard() {
 
         const orders = await getAllOrders();
 
-        // Prevent displaying data after logout
         if (
             currentSession !== sessionVersion ||
             !isAdministrator(auth.currentUser)
@@ -403,15 +404,31 @@ async function loadAdminDashboard() {
 
         allOrders = orders;
 
+        // Update administration statistics
         updateStatistics(allOrders);
 
+        // Display customer inquiries
         displayOrders();
 
+        // Update financial analytics and charts
+        renderAnalytics(allOrders);
+
+        // Enable financial report download
+        if (financialDownloadButton) {
+
+            financialDownloadButton.disabled = false;
+        }
+
         setAdminStatus(
+
             "Successfully connected to Cloud Firestore. " +
+
             allOrders.length +
+
             " customer inquiries retrieved.",
+
             "success-message"
+
         );
 
     } catch (error) {
@@ -423,9 +440,13 @@ async function loadAdminDashboard() {
         console.error("Dashboard error:", error);
 
         setAdminStatus(
+
             "Unable to retrieve inquiries. Error: " +
+
             (error.code || error.message),
+
             "error-message"
+
         );
 
     } finally {
@@ -437,18 +458,18 @@ async function loadAdminDashboard() {
         $("refreshAdmin").textContent =
             "Refresh dashboard";
 
-        // Handle a new login during an older request
         if (
             currentSession !== sessionVersion &&
             isAdministrator(auth.currentUser)
         ) {
+
             loadAdminDashboard();
         }
     }
 }
 
 // ======================================================
-// CREATE SAFE HTML ELEMENTS
+// SAFE HTML ELEMENT CREATION
 // ======================================================
 
 function createElement(tag, className, text) {
@@ -456,10 +477,12 @@ function createElement(tag, className, text) {
     const element = document.createElement(tag);
 
     if (className) {
+
         element.className = className;
     }
 
     if (text !== undefined) {
+
         element.textContent = text;
     }
 
@@ -467,7 +490,7 @@ function createElement(tag, className, text) {
 }
 
 // ======================================================
-// UPDATE INQUIRY STATUS
+// UPDATE CUSTOMER INQUIRY STATUS
 // ======================================================
 
 async function changeOrderStatus(order, newStatus) {
@@ -480,6 +503,7 @@ async function changeOrderStatus(order, newStatus) {
         return;
     }
 
+    // Validate permitted status transitions
     const validTransition =
 
         (
@@ -501,19 +525,24 @@ async function changeOrderStatus(order, newStatus) {
         return;
     }
 
+    // Validate the Firestore collection
     if (
         !["orders", "wholesale"].includes(
             order.collectionName
         )
     ) {
+
         return;
     }
 
     const confirmed = window.confirm(
 
         "Change inquiry " + order.id +
+
         " from " + order.status +
+
         " to " + newStatus + "?\n\n" +
+
         "This is an academic demonstration inquiry."
 
     );
@@ -566,33 +595,45 @@ async function changeOrderStatus(order, newStatus) {
             return;
         }
 
+        // Refresh administration and financial analytics
         await loadAdminDashboard();
 
         if (currentSession !== sessionVersion) {
             return;
         }
 
-        // Confirm the saved status was retrieved
         const refreshedOrder = allOrders.find(item =>
+
             item.id === order.id &&
+
             item.collectionName === order.collectionName
+
         );
 
         if (refreshedOrder?.status === newStatus) {
 
             setAdminStatus(
+
                 "Inquiry " + order.id +
+
                 " successfully updated to " +
+
                 newStatus + ".",
+
                 "success-message"
+
             );
 
         } else {
 
             setAdminStatus(
+
                 "Status update saved. Refresh the dashboard " +
+
                 "to retrieve the latest record.",
+
                 "warning-message"
+
             );
         }
 
@@ -658,7 +699,7 @@ function createActionButton(
 }
 
 // ======================================================
-// DOWNLOAD CUSTOMER INQUIRY
+// DOWNLOAD INDIVIDUAL CUSTOMER INQUIRY
 // ======================================================
 
 function downloadOrder(order) {
@@ -711,13 +752,16 @@ function downloadOrder(order) {
     link.click();
 
     setTimeout(
+
         () => URL.revokeObjectURL(url),
+
         1000
+
     );
 }
 
 // ======================================================
-// CREATE INDIVIDUAL INQUIRY CARD
+// CREATE CUSTOMER INQUIRY CARDS
 // ======================================================
 
 function createOrderCard(order) {
@@ -843,7 +887,7 @@ function createOrderCard(order) {
 
     );
 
-    // Display administrator audit information
+    // Administrator audit information
     if (order.updatedAt) {
 
         card.append(
@@ -873,7 +917,6 @@ function createOrderCard(order) {
         );
     }
 
-    // Administrator action buttons
     const actions = createElement(
 
         "div",
@@ -958,7 +1001,7 @@ function createOrderCard(order) {
 }
 
 // ======================================================
-// FILTER AND DISPLAY INQUIRIES
+// FILTER AND DISPLAY CUSTOMER INQUIRIES
 // ======================================================
 
 function displayOrders() {
@@ -972,8 +1015,11 @@ function displayOrders() {
     const statusFilter = $("statusFilter").value;
 
     const search = $("searchOrders")
+
         .value
+
         .trim()
+
         .toLowerCase();
 
     const filtered = allOrders.filter(order => {
@@ -1053,7 +1099,9 @@ function displayOrders() {
     filtered.forEach(order => {
 
         container.append(
+
             createOrderCard(order)
+
         );
 
     });
@@ -1077,6 +1125,7 @@ function displayOrders() {
 $("refreshAdmin").onclick = () => {
 
     if (!updating) {
+
         loadAdminDashboard();
     }
 };
@@ -1104,6 +1153,51 @@ $("searchOrders").addEventListener(
     displayOrders
 
 );
+
+// ======================================================
+// FINANCIAL REPORT DOWNLOAD
+// ======================================================
+
+// Locate the financial report button by its visible text
+const financialDownloadButton = Array.from(
+
+    document.querySelectorAll("button")
+
+).find(button =>
+
+    button.textContent.trim() ===
+    "Download financial report"
+
+);
+
+if (financialDownloadButton) {
+
+    financialDownloadButton.disabled = true;
+
+    financialDownloadButton.addEventListener(
+
+        "click",
+
+        () => {
+
+            if (
+                isAdministrator(auth.currentUser) &&
+                !loading &&
+                !updating
+            ) {
+
+                downloadFinancialReport(allOrders);
+            }
+        }
+
+    );
+
+} else {
+
+    console.warn(
+        "Financial report button not found."
+    );
+}
 
 // ======================================================
 // APPLICATION INITIALIZATION
