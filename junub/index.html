@@ -90,6 +90,14 @@ td input[type=range]{min-width:120px}
 .econ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .econ .panel p{margin:8px 0}
 .src{columns:2 320px;font-size:15px}.src li{break-inside:avoid;margin:0 0 8px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:8px 14px;background:var(--grass);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--grass)}
+.go:hover{background:var(--ink);border-color:var(--ink)}
+.fl{display:block;margin:12px 0;font-weight:500}.fl input,.fl select{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 10px}
+.msg{white-space:pre-wrap;font:15px/1.5 Archivo,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);padding:14px;margin:10px 0;max-height:360px;overflow:auto}
+.wa{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;background:#1f7a3f;color:#fff;font-weight:800;text-decoration:none;border:2px solid #1f7a3f}
+.wa[aria-disabled=true]{background:var(--line);border-color:var(--line);color:var(--mute);pointer-events:none}
+.warn{color:var(--hide);font-size:14px;min-height:1em;margin:4px 0 10px}
+@media(max-width:900px){.wa,.go{width:100%;justify-content:center}}
 @media(max-width:900px){.hero,.split,.econ{grid-template-columns:1fr}}
 @media(max-width:600px){.bars .row{grid-template-columns:96px minmax(0,1fr) 72px}table{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tfoot tr{display:grid}}
@@ -123,7 +131,6 @@ td input[type=range]{min-width:120px}
 <figure><img src="img/camp-bull.jpg" alt="White bull with black and brown patches tied in a yard" loading="lazy"><figcaption>A prized multi-coloured bull</figcaption></figure>
 <figure><img src="img/herd.jpg" alt="Thousands of white cattle grazing across open land" loading="lazy"><figcaption>The herds the dealership buys from</figcaption></figure>
 </div>
-<p class="note">Photos supplied by the author.</p>
 </section>
 
 <section class="sec" style="border:0">
@@ -137,7 +144,7 @@ td input[type=range]{min-width:120px}
 <select id="fReg" aria-label="Region"><option value="">All regions</option><option>Bahr el Ghazal</option><option>Upper Nile</option><option>Equatoria</option></select>
 </div>
 <div class="cat" id="cat"></div>
-<p class="note">Sample animals; the two Marial bulls show real photos. Coat names are Dinka: Marial, Maper, Mabil, Mawel and Manyang are among the most prized for rearing and marriage. Real listings would add photos and a health record.</p>
+<p class="note">Sample animals. Coat names are Dinka: Marial, Maper, Mabil, Mawel and Manyang are among the most prized for rearing and marriage. Real listings would add a health record and seller details.</p>
 </div>
 <div class="panel sticky">
 <h3>Herd builder</h3>
@@ -148,6 +155,7 @@ td input[type=range]{min-width:120px}
 <select id="dest" style="width:100%;margin-top:6px"><option value="Juba">Juba</option><option value="Bahr el Ghazal">Family home in Bahr el Ghazal</option><option value="Upper Nile">Family home in Upper Nile</option><option value="Equatoria">Family home in Equatoria</option></select></label>
 <div class="tot" id="herdTot"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button type="button" id="fill">Fill the rest with standard cows</button><button type="button" id="clear">Clear herd</button></div>
+<a class="go" href="#order" id="toOrderHerd">Order this herd</a>
 </div>
 </div>
 </section>
@@ -157,6 +165,7 @@ td input[type=range]{min-width:120px}
 <p class="lead">Regular butchers order by the week. Bigger standing orders earn a discount, which keeps them buying from us instead of the open market.</p>
 <div class="scroll"><table class="stack" id="butch"></table></div>
 <p class="note" id="butchNote"></p>
+<a class="go" href="#order" id="toOrderBeef">Place a weekly butcher order</a>
 </section>
 
 <section class="sec">
@@ -177,6 +186,31 @@ td input[type=range]{min-width:120px}
 </div>
 </div>
 <div class="scroll"><table class="stack" id="tripTbl" style="margin-top:20px"></table></div>
+</section>
+
+<section class="sec" id="order">
+<h2>Place an order</h2>
+<p class="lead">Your order goes straight to the dealership on WhatsApp, the way most South Sudanese customers already do business. We reply to confirm the price, delivery date and payment.</p>
+<div class="split">
+<form class="panel" id="orderForm" novalidate>
+<h3>What are you ordering?</h3>
+<div class="seg" id="oType"><button type="button" data-v="herd">The herd I built</button><button type="button" data-v="beef">Weekly beef order</button></div>
+<div id="beefFields"><label class="fl" for="oMarket">Your market<select id="oMarket"></select></label>
+<label class="fl" for="oHead">Head of cattle per week<input id="oHead" type="number" min="1" max="50" inputmode="numeric"></label></div>
+<label class="fl" for="oName">Your name<input id="oName" type="text" autocomplete="name" required></label>
+<label class="fl" for="oPhone">Your phone number<input id="oPhone" type="tel" autocomplete="tel" placeholder="+211 ..." required></label>
+<label class="fl" for="oPay">How will you pay?<select id="oPay"><option>m-Gurush (Zain)</option><option>MTN MoMo</option><option>Digicash (Digitel)</option><option>Cash on delivery</option></select></label>
+<label class="fl" for="oNote">Anything else (optional)<input id="oNote" type="text" placeholder="e.g. needed before the wedding in March"></label>
+</form>
+<div class="panel" style="background:var(--bg)">
+<h3>Your order message</h3>
+<pre id="oMsg" class="msg"></pre>
+<p class="warn" id="oWarn" role="status"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a id="oSend" class="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="oCopy">Copy message</button></div>
+<p class="note" id="oCopied" role="status"></p>
+<p class="note">Orders go to the dealership's WhatsApp number, +1 615 775 1305. No payment is taken on this page.</p>
+</div>
+</div>
 </section>
 
 <section class="sec">
@@ -247,8 +281,18 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const REGS=['Bahr el Ghazal','Upper Nile','Equatoria'];
 const ANIMALS=Array.from({length:12},(_,i)=>{const t=i%3===2?'D':'R',pat=PAT[(i*3)%PAT.length],reg=REGS[Math.floor(rnd()*3)],age=2+Math.floor(rnd()*4);
  const base=PRICE[t].sell*(t==='R'?pat.p:1+(pat.p-1)/3)*(0.92+rnd()*0.16);return{id:'JC-'+String(101+i),t,pat,reg,age,price:Math.round(base/10)*10}});
-ANIMALS[0].price=1500;ANIMALS[0].photo='img/marial-1.jpg';ANIMALS[7].photo='img/marial-2.jpg';
+
+const COWC={Marial:['#f3f2ec','#151515'],Maper:['#f3f0e8','#a3301b'],Mabil:['#f2eee4','#6e4123'],Mawel:['#9a9a94','#151515'],Manyang:['#1a1a1a','#7a3b1c'],'Plain black':['#1a1a1a',null],'Plain red-brown':['#8a3d1f',null]};
+function cowSVG(a,seed){const c=COWC[a.pat.n]||['#bbb',null],base=c[0],patch=c[1];let s=seed*7919+13;const r=()=>((s=(s*9301+49297)%233280)/233280);
+ const id='clip-'+a.id,dark=base==='#1a1a1a',hornX=a.t==='D'?0.75:1;
+ const body='<path d="M58 50 C70 40 90 44 110 44 C130 44 150 46 156 58 C160 70 156 84 146 88 L70 88 C58 86 52 74 54 62 Z"/>'+(a.t==='R'?'<path d="M58 54 C60 36 76 34 82 48 Z"/>':'')+'<path d="M38 52 C46 44 58 46 64 52 L68 78 C58 82 46 76 40 66 Z"/><path d="M42 64 C46 84 58 88 66 80 L62 70 Z"/><path d="M20 50 C24 41 36 39 42 45 L45 60 C39 70 29 72 22 68 C18 63 18 56 20 50 Z"/><rect x="64" y="82" width="8" height="28" rx="2"/><rect x="77" y="82" width="8" height="28" rx="2"/><rect x="132" y="82" width="8" height="28" rx="2"/><rect x="145" y="80" width="8" height="30" rx="2"/>';
+ let patches='';if(patch){const sp=[[28+r()*16,50+r()*12,5+r()*5],[68+r()*20,56+r()*18,8+r()*7],[102+r()*22,52+r()*22,8+r()*9],[134+r()*16,58+r()*18,6+r()*7],[70+r()*70,90+r()*12,4+r()*5]];
+  patches='<g clip-path="url(#'+id+')">'+sp.filter(()=>r()>.12).map(([x,y,q])=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(q*1.35).toFixed(1)}" ry="${q.toFixed(1)}" fill="${patch}"/>`).join('')+'</g>'}
+ const h=v=>(36+(v-36)*hornX).toFixed(1);
+ return `<svg class="coat" viewBox="0 -24 180 144" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a ${a.pat.n} ${a.t==='R'?'bull':'cow'}, ${a.pat.d}"><rect x="0" y="-24" width="180" height="144" fill="#dce8de"/><rect y="104" width="180" height="16" fill="#d9c9a3"/><ellipse cx="108" cy="110" rx="56" ry="4" fill="rgba(0,0,0,.15)"/><defs><clipPath id="${id}">${body}</clipPath></defs><path d="M156 58 C166 68 164 86 160 100" fill="none" stroke="${base}" stroke-width="3"/><path d="M158 96 l4 8 l-6 -2z" fill="#111"/><path d="M33 44 C${h(18)} 30 ${h(12)} 12 ${h(24)} -6" fill="none" stroke="#cdb98d" stroke-width="5.5" stroke-linecap="round"/><path d="M39 44 C${h(50)} 30 ${h(58)} 12 ${h(50)} -6" fill="none" stroke="#cdb98d" stroke-width="5.5" stroke-linecap="round"/><g fill="${base}">${body}</g>${patches}<ellipse cx="47" cy="49" rx="7" ry="3" fill="${dark?'#2a2a2a':base}" transform="rotate(20 47 49)"/><circle cx="29" cy="54" r="1.6" fill="${dark?'#ddd':'#111'}"/><ellipse cx="21" cy="62" rx="3" ry="4" fill="#5a4a44"/><g fill="#222"><rect x="64" y="106" width="8" height="4"/><rect x="77" y="106" width="8" height="4"/><rect x="132" y="106" width="8" height="4"/><rect x="145" y="106" width="8" height="4"/></g></svg>`}
+ANIMALS[0].price=1500;ANIMALS[0].photo='img/marial-1.jpg';ANIMALS[7].photo='img/marial-2.jpg';ANIMALS[1].photo='img/mawel-1.jpg';ANIMALS[3].photo='img/mabil-1.jpg';ANIMALS[4].photo='img/black-1.jpg';ANIMALS[5].photo='img/maper-1.jpg';ANIMALS[8].photo='img/mawel-2.jpg';ANIMALS[9].photo='img/redbrown-1.jpg';
 {const bulls=ANIMALS.filter(a=>a.t==='R'),avg=bulls.reduce((x,a)=>x+a.price,0)/bulls.length;PRICE.R.sell=Math.round(avg/10)*10;PRICE.R.buy=Math.round(PRICE.R.sell*0.625/10)*10;}
+for(let i=ANIMALS.length-1;i>=0;i--)if(!ANIMALS[i].photo)ANIMALS.splice(i,1);
 const CHOICES=[
  {id:'host',L:'IaaS',n:'Website and database hosting',o:[
   {id:'aws',n:'AWS, Cape Town region',c:m=>38+18+m.photosGB*.03+m.views*.0015,d:'server, managed database, photo storage (estimate)'},
@@ -303,7 +347,7 @@ function herdStats(){const picked=S.herd.map(id=>ANIMALS.find(a=>a.id===id));con
  return{picked,n,animals,del}}
 function renderCat(){const ft=$('fType').value,fp=$('fPat').value,fr=$('fReg').value;
  $('cat').innerHTML=ANIMALS.filter(a=>(!ft||a.t===ft)&&(!fp||a.pat.n===fp)&&(!fr||a.reg===fr)).map(a=>{const on=S.herd.includes(a.id);
-  return`<div class="cow${on?' on':''}">${a.photo?`<img class="coat" style="object-position:center 25%" src="${a.photo}" alt="${a.pat.n} bull, ${a.pat.d}" loading="lazy">`:`<div class="coat" style="background:${a.pat.bg}" role="img" aria-label="${a.pat.n}, ${a.pat.d} coat"></div>`}<div class="in"><span class="tag ${a.t}">${a.t==='R'?'Bull for rearing':'Cow for dowry'}</span><b>${a.pat.n}</b><small>${a.pat.d}</small><small>${a.id} · ${a.age} years · ${a.reg}</small><span class="pr">${fmt(a.price)}</span></div><button type="button" data-id="${a.id}" aria-pressed="${on}">${on?'In herd':'Add to herd'}</button></div>`}).join('')||'<p class="note">No animals match. Clear a filter to see more.</p>'}
+  return`<div class="cow${on?' on':''}">${a.photo?`<img class="coat" style="object-position:center 25%" src="${a.photo}" alt="${a.pat.n} ${a.t==='R'?'bull':'cow'}, ${a.pat.d}" loading="lazy">`:cowSVG(a,+a.id.slice(3))}<div class="in"><span class="tag ${a.t}">${a.t==='R'?'Bull for rearing':'Cow for dowry'}</span><b>${a.pat.n}</b><small>${a.pat.d}</small><small>${a.id} · ${a.age} years · ${a.reg}</small><span class="pr">${fmt(a.price)}</span></div><button type="button" data-id="${a.id}" aria-pressed="${on}">${on?'In herd':'Add to herd'}</button></div>`}).join('')||'<p class="note">No animals match. Clear a filter to see more.</p>'}
 function render(o={}){const m=model(),h=herdStats();
  $('hRev').textContent=fmt(m.rev);$('hProfit').textContent=fmt(m.profit);$('hHeads').textContent=m.heads.toLocaleString();$('hCloud').textContent=fmt(m.cloud);
  $('cUSD').setAttribute('aria-pressed',S.cur==='USD');$('cSSP').setAttribute('aria-pressed',S.cur==='SSP');
@@ -340,9 +384,10 @@ function render(o={}){const m=model(),h=herdStats();
   ['Mobile money versus cash',`Mobile money is cheaper and safer to move than cash on long routes, but liquidity problems have made some customers wary of it. Accepting both, with mobile money for butchers' weekly bills and cash for rural sellers, is a hedge. Compare the two payment options above to see the trade-off.`],
   ['A two-sided platform with network effects',`Herders join because buyers are there, and buyers come because the herds are listed there. Every regular butcher's order fills more trucks, which lowers the cost per head and lets the dealership pay herders better prices. Volume discounts keep butchers loyal.`]
  ].map(([t,p])=>`<div class="panel"><h3>${t}</h3><p>${p}</p></div>`).join('');
+ if(typeof renderOrder==='function'&&$('oMsg'))try{renderOrder()}catch(e){}
  try{localStorage.setItem('junub',JSON.stringify(S))}catch(e){}}
 try{const sv=JSON.parse(localStorage.getItem('junub')||'null');if(sv&&sv.reg&&sv.orders)Object.assign(S,sv)}catch(e){}
-$('fPat').innerHTML='<option value="">All coat patterns</option>'+PAT.map(p=>`<option value="${p.n}">${p.n} (${p.d})</option>`).join('');
+$('fPat').innerHTML='<option value="">All coat patterns</option>'+PAT.filter(p=>ANIMALS.some(a=>a.pat===p)).map(p=>`<option value="${p.n}">${p.n} (${p.d})</option>`).join('');
 ['fType','fPat','fReg'].forEach(id=>$(id).addEventListener('change',renderCat));
 $('cat').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;S.herd=S.herd.includes(id)?S.herd.filter(x=>x!==id):S.herd.concat(id);render()});
 $('target').addEventListener('input',e=>{S.target=+e.target.value;render()});
@@ -358,7 +403,33 @@ $('diesel').addEventListener('input',e=>{S.diesel=+e.target.value;render()});
 $('rear').addEventListener('input',e=>{S.rear=+e.target.value;render()});
 $('choices').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'),seg=e.target.closest('[data-ch]');if(b&&seg){S.ch[seg.dataset.ch]=b.dataset.v;render()}});
 $('cUSD').addEventListener('click',()=>{S.cur='USD';render()});$('cSSP').addEventListener('click',()=>{S.cur='SSP';render()});
-render();
+
+const WA='16157751305',ORDER_LOG_URL='';
+const O={type:'herd',market:'Konyo-Konyo',head:5,name:'',phone:'',pay:'m-Gurush (Zain)',note:''},ORDNO='JC-'+String(Math.floor(1000+Math.random()*9000));
+function orderMsg(){const lines=[`Junub Cattle order ${ORDNO}`],h=herdStats();let ok=true,warn='';
+ if(O.type==='herd'){lines.push('Type: rearing / dowry herd');
+  if(!h.n){ok=false;warn='Your herd is empty. Add animals in the rearing section first.'}
+  h.picked.forEach(a=>lines.push(`- ${a.id} ${a.pat.n} (${a.pat.d}) ${a.t==='R'?'bull':'cow'}, ${fmt(a.price)}`));
+  if(S.fill)lines.push(`- ${S.fill} standard dowry cows × ${fmt(PRICE.D.sell)}`);
+  lines.push(`Head of cattle: ${h.n}${S.target?` (family needs ${S.target})`:''}`,`Deliver to: ${S.dest==='Juba'?'Juba':'family home in '+S.dest}`,`Estimated total: ${fmt(h.animals+h.del)}`)}
+ else{const w=Math.max(1,O.head|0),d=w>=10?.06:w>=5?.03:0,p=PRICE.beef.sell*(1-d);
+  lines.push('Type: weekly beef order',`Market: ${O.market}`,`Head per week: ${w}`,`Price per head: ${fmt(p)}${d?` (${d*100}% volume discount)`:''}`,`Estimated monthly bill: ${fmt(p*w*4.33)}`)}
+ lines.push(`Name: ${O.name||'—'}`,`Phone: ${O.phone||'—'}`,`Payment: ${O.pay}`);if(O.note)lines.push(`Note: ${O.note}`);
+ if(ok&&!O.name.trim())warn='Add your name so we know who is ordering.';else if(ok&&!O.phone.trim())warn='Add your phone number so we can call you back.';
+ return{text:lines.join('\n'),ok:ok&&!!O.name.trim()&&!!O.phone.trim(),warn}}
+function renderOrder(){for(const b of $('oType').children)b.setAttribute('aria-pressed',b.dataset.v===O.type);
+ $('beefFields').style.display=O.type==='beef'?'':'none';
+ const m=orderMsg();$('oMsg').textContent=m.text;$('oWarn').textContent=m.warn;
+ const a=$('oSend');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(m.text)}`;a.setAttribute('aria-disabled',!m.ok);if(!m.ok)a.removeAttribute('href')}
+$('oMarket').innerHTML=Object.keys(S.orders).map(k=>`<option>${k}</option>`).join('');
+$('oType').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){O.type=v;renderOrder()}});
+[['oMarket','market'],['oHead','head'],['oName','name'],['oPhone','phone'],['oPay','pay'],['oNote','note']].forEach(([id,k])=>{$(id).value=O[k];$(id).addEventListener('input',e=>{O[k]=k==='head'?+e.target.value:e.target.value;renderOrder()});$(id).addEventListener('change',e=>{O[k]=k==='head'?+e.target.value:e.target.value;renderOrder()})});
+$('orderForm').addEventListener('submit',e=>e.preventDefault());
+$('toOrderHerd').addEventListener('click',()=>{O.type='herd';renderOrder()});
+$('toOrderBeef').addEventListener('click',()=>{O.type='beef';renderOrder()});
+$('oSend').addEventListener('click',()=>{if(ORDER_LOG_URL){try{fetch(ORDER_LOG_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({order:ORDNO,...O,message:orderMsg().text})}).catch(()=>{})}catch(e){}}$('oCopied').textContent='WhatsApp is opening with your order. Press send there to finish.'});
+$('oCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(orderMsg().text);$('oCopied').textContent='Copied. Paste it into WhatsApp, SMS or email.'}catch(e){const r=document.createRange();r.selectNodeContents($('oMsg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('oCopied').textContent='Selected. Press Ctrl+C (or long-press) to copy.'}});
+render();renderOrder();
 }
 </script>
 </body>
