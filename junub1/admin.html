@@ -212,6 +212,328 @@
 
             </p>
 
+            
+            <!-- FINANCIAL ANALYTICS DASHBOARD -->
+
+            <section id="financialAnalytics"
+                     class="financial-section">
+
+                <div class="finance-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            FINANCIAL ANALYTICS &amp; BUSINESS INTELLIGENCE
+                        </span>
+
+                        <h2>Financial performance dashboard</h2>
+
+                        <p>
+                            Analyze estimated inquiry values,
+                            customer demand, wholesale pricing
+                            and business performance.
+                        </p>
+
+                    </div>
+
+                    <button id="downloadFinancialReport"
+                            type="button">
+                        Download financial report
+                    </button>
+
+                </div>
+
+                <!-- KEY FINANCIAL INDICATORS -->
+
+                <h3>Key financial indicators</h3>
+
+                <div class="finance-grid">
+
+                    <article class="finance-card finance-primary">
+
+                        <span>Total estimated inquiry value</span>
+
+                        <strong id="financeTotal">—</strong>
+
+                        <small>
+                            Herd value + four-week wholesale value
+                        </small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Herd inquiry value</span>
+
+                        <strong id="financeHerd">—</strong>
+
+                        <small>Individual and herd marketplace</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Weekly wholesale value</span>
+
+                        <strong id="financeWeekly">—</strong>
+
+                        <small>Estimated weekly business volume</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Four-week wholesale value</span>
+
+                        <strong id="financeFourWeek">—</strong>
+
+                        <small>Projected four-week inquiry value</small>
+
+                    </article>
+
+                </div>
+
+                <!-- FINANCIAL VALUES BY STATUS -->
+
+                <h3>Financial values by inquiry status</h3>
+
+                <div class="finance-grid">
+
+                    <article class="finance-card finance-pending">
+
+                        <span>Pending inquiry value</span>
+
+                        <strong id="financePending">—</strong>
+
+                        <small>Awaiting administrator review</small>
+
+                    </article>
+
+                    <article class="finance-card finance-approved">
+
+                        <span>Approved inquiry value</span>
+
+                        <strong id="financeApproved">—</strong>
+
+                        <small>Approved demonstration inquiries</small>
+
+                    </article>
+
+                    <article class="finance-card finance-completed">
+
+                        <span>Completed inquiry value</span>
+
+                        <strong id="financeCompleted">—</strong>
+
+                        <small>Completed academic demonstrations</small>
+
+                    </article>
+
+                    <article class="finance-card finance-rejected">
+
+                        <span>Rejected inquiry value</span>
+
+                        <strong id="financeRejected">—</strong>
+
+                        <small>Excluded from active inquiry totals</small>
+
+                    </article>
+
+                </div>
+
+                <!-- CUSTOMER DEMAND ANALYSIS -->
+
+                <h3>Customer demand and pricing analysis</h3>
+
+                <div class="finance-grid">
+
+                    <article class="finance-card">
+
+                        <span>Herd marketplace demand</span>
+
+                        <strong id="financeHerdHead">—</strong>
+
+                        <small>Number of cattle requested</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Weekly wholesale demand</span>
+
+                        <strong id="financeWeeklyHead">—</strong>
+
+                        <small>Head of cattle per week</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Weekly discount savings</span>
+
+                        <strong id="financeSavings">—</strong>
+
+                        <small>Estimated customer savings</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Inquiry approval rate</span>
+
+                        <strong id="financeApprovalRate">—</strong>
+
+                        <small>Among decided inquiries</small>
+
+                    </article>
+
+                </div>
+
+                <!-- BUSINESS SEGMENT CHART -->
+
+                <div class="finance-chart-panel">
+
+                    <h3>Financial performance by business segment</h3>
+
+                    <p>
+                        Estimated inquiry values in USD,
+                        with wholesale measured over four weeks.
+                    </p>
+
+                    <div id="financeChart"></div>
+
+                </div>
+
+                <!-- WHOLESALE PRICING STRATEGY -->
+
+                <div class="finance-pricing-panel">
+
+                    <h3>Wholesale pricing strategy</h3>
+
+                    <p>
+                        Volume-based discounts encourage larger
+                        wholesale orders and recurring demand.
+                    </p>
+
+                    <div class="finance-table-wrapper">
+
+                        <table class="finance-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Weekly quantity</th>
+                                    <th>Base price</th>
+                                    <th>Discount</th>
+                                    <th>Final price per head</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>1–19 head</td>
+                                    <td>$600</td>
+                                    <td>0%</td>
+                                    <td>$600</td>
+                                </tr>
+
+                                <tr>
+                                    <td>20–49 head</td>
+                                    <td>$600</td>
+                                    <td>5%</td>
+                                    <td>$570</td>
+                                </tr>
+
+                                <tr>
+                                    <td>50+ head</td>
+                                    <td>$600</td>
+                                    <td>10%</td>
+                                    <td>$540</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- DATA QUALITY AND VALIDATION -->
+
+                <h3>Financial data quality</h3>
+
+                <div class="finance-grid">
+
+                    <article class="finance-card">
+
+                        <span>Recognized financial records</span>
+
+                        <strong id="financeValid">—</strong>
+
+                        <small>Records included in financial analysis</small>
+
+                    </article>
+
+                    <article class="finance-card">
+
+                        <span>Excluded financial records</span>
+
+                        <strong id="financeInvalid">—</strong>
+
+                        <small>Missing or unrecognized financial data</small>
+
+                    </article>
+
+                </div>
+
+                <p id="financeStatus"
+                   class="connection-status"
+                   role="status"
+                   aria-live="polite">
+
+                    Waiting for financial analytics connection.
+
+                </p>
+
+                <!-- FINANCIAL DISCLAIMER -->
+
+                <div class="academic-notice">
+
+                    <strong>Financial methodology and limitations</strong>
+
+                    <p>
+                        All financial values are estimated from
+                        customer demonstration inquiries stored
+                        in Cloud Firestore.
+                    </p>
+
+                    <p>
+                        Wholesale projections use a four-week
+                        period. Rejected inquiries are excluded
+                        from active and completed inquiry totals.
+                    </p>
+
+                    <p>
+                        Currency conversions use an illustrative
+                        exchange rate of 1 USD = 4,577 SSP.
+                    </p>
+
+                    <p>
+                        These figures do not represent actual
+                        revenue, profit, payments, verified
+                        transactions or financial obligations.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- END OF FINANCIAL ANALYTICS DASHBOARD -->
+
+
             <!-- INQUIRY MANAGEMENT -->
 
             <section class="management-section">
