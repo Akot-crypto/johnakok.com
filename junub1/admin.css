@@ -1046,3 +1046,72 @@ footer p:last-child {
 }
 
 /* END OF FINANCIAL ANALYTICS STYLES */
+/* ======================================================
+   FINANCIAL PERFORMANCE CHART
+   JUNUB CATTLE DEALERSHIP
+   ====================================================== */
+
+#financeChart {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    margin-top: 28px;
+}
+
+.finance-chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.finance-chart-row p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #153b2e;
+}
+
+.finance-chart-track {
+    display: block;
+    width: 100%;
+    height: 32px;
+    background-color: #e9e6dd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.finance-chart-bar {
+    display: block;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #153b2e,
+        #287a55
+    );
+    border-radius: 8px;
+    transition: width 0.8s ease;
+}
+
+.finance-chart-row:first-child .finance-chart-bar {
+    background: linear-gradient(
+        90deg,
+        #b8860b,
+        #d9ab50
+    );
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .finance-chart-track {
+        height: 24px;
+    }
+
+    .finance-chart-row p {
+        font-size: 13px;
+    }
+}
+
+/* END OF FINANCIAL CHART STYLING */
