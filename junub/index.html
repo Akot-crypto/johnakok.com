@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junub Cattle Dealership</title>
+<link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working business platform and cost model, plain and exact, proud of where it comes from.
+   IDEA: the dealer's yard: animals by coat pattern, butcher orders, trucks on the road to Juba.
+   PICTURE: a schematic route map of the three regions with live truck routes into Juba.
+   COLOUR and TYPE: pasture green field, sand support, chestnut for beef, black-and-white pied for rearing; Archivo.
+   LAYOUT: green map band, then rectangles: herd and dowry builder, butcher orders, trucking, cloud, economics. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a10);--ink:light-dark(#000,#f1efe6);--mute:light-dark(#505a50,#a9b5a6);
+--grass:#2e5e3a;--grassL:light-dark(#e3eee3,#163221);--sand:light-dark(#efe6d2,#2a2618);--hide:light-dark(#8c3f1e,#e08a5f);
+--line:light-dark(#d6d9d2,#2c3d2f);--panel:light-dark(#f6f7f3,#122417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.06;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{max-width:68ch}
+a{color:var(--hide)}
+.top{background:var(--grass);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center}
+.top p{font-size:17px;color:#e9f2e6}
+.who{font-size:14px;color:#cfe0cb!important}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:20px;background:rgba(255,255,255,.25);border:2px solid #fff}
+.pl div{background:var(--grass);padding:12px 14px}
+.pl b{display:block;font-size:clamp(24px,3vw,32px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.pl small{font-size:14px;color:#d6e6d2}
+.map{position:relative;aspect-ratio:760/520;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.cur{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px}
+.cur button{border-color:#fff;color:#fff;background:transparent;min-height:36px;padding:4px 12px}
+.cur button[aria-pressed=true]{background:#fff;color:var(--grass)}
+button{font:inherit;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover{background:var(--sand)}
+:focus-visible{outline:3px solid var(--hide);outline-offset:2px}
+.sec{border-top:3px solid var(--ink);margin-top:44px;padding-top:22px}
+.sec>p.lead{color:var(--mute);margin:8px 0 18px}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 10px}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cow{border:2px solid var(--ink);display:flex;flex-direction:column;background:var(--bg)}
+.coat{height:120px;border-bottom:2px solid var(--ink);display:block;width:100%;object-fit:cover}
+.brand{display:flex;align-items:center;gap:16px}.brand img{flex:none;width:clamp(56px,7vw,80px);height:auto;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid var(--ink)}.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cow .in{padding:10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cow small{color:var(--mute);font-size:13px}
+.cow .pr{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.cow button{margin:8px 10px 10px;min-height:40px;padding:4px 10px}
+.cow.on button{background:var(--ink);color:var(--bg)}
+.tag{font-size:12px;border:1px solid var(--ink);padding:0 6px;align-self:flex-start}
+.tag.R{background:var(--ink);color:var(--bg)}.tag.D{background:var(--sand)}
+.panel{background:var(--panel);border:2px solid var(--ink);padding:20px}
+@media(min-width:901px){.split>.panel.sticky{position:sticky;top:16px;align-self:start}}
+label.sl{display:block;margin:12px 0;font-weight:500}
+label.sl span{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--grass)}
+.prog{height:22px;border:2px solid var(--ink);background:var(--bg);position:relative;margin:6px 0}
+.prog i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,var(--bg) 10px 12px)}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums;margin-top:10px}
+.tot .n{text-align:right}.tot .big{font-weight:900;font-size:22px;border-top:2px solid var(--ink);padding-top:6px}
+.note{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+td input[type=range]{min-width:120px}
+.scroll{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:140px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .bar{height:20px;background:var(--line)}.bars .bar i{display:block;height:100%}
+.bars .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.pill{display:inline-block;font-size:12px;padding:0 6px;border:1px solid var(--ink)}
+.L-IaaS{background:var(--ink);color:var(--bg)}.L-PaaS{background:var(--grass);color:#fff;border-color:var(--grass)}.L-SaaS{background:var(--sand)}.L-Pay{background:var(--bg)}
+.econ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.econ .panel p{margin:8px 0}
+.src{columns:2 320px;font-size:15px}.src li{break-inside:avoid;margin:0 0 8px}
+@media(max-width:900px){.hero,.split,.econ{grid-template-columns:1fr}}
+@media(max-width:600px){.bars .row{grid-template-columns:96px minmax(0,1fr) 72px}table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tfoot tr{display:grid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap hero">
+<div>
+<div class="brand"><img src="img/logo-mark.svg" alt="Junub Cattle Dealership logo: a Marial bull with lyre horns" width="72" height="72"><h1>Junub Cattle Dealership</h1></div>
+<p>We truck cattle from Bahr el Ghazal, Upper Nile and Equatoria to Juba. Butchers get steady, fairly priced beef cattle. Families get the multi-coloured bulls and dowry cows that Jieng and Nuer culture values. Change the business below and this month's numbers update.</p>
+<div class="pl" aria-live="polite">
+<div><b id="hRev"></b><small>revenue this month</small></div>
+<div><b id="hProfit"></b><small>gross profit</small></div>
+<div><b id="hHeads"></b><small>head of cattle delivered</small></div>
+<div><b id="hCloud"></b><small>cloud and software bill</small></div>
+</div>
+<div class="cur">Show prices in <button type="button" id="cUSD" aria-pressed="true">US dollars</button><button type="button" id="cSSP" aria-pressed="false">SSP</button></div>
+<p class="who">ECON 3270 final project by John Akok Ring Akot, Vanderbilt University. Prices and costs are 2026 estimates; see sources at the bottom.</p>
+</div>
+<div class="map"><svg id="map" viewBox="0 0 760 520" role="img" aria-label="Schematic map of cattle routes into Juba"></svg></div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+
+<section class="sec" style="border:0;margin-top:20px">
+<h2>From the cattle camps</h2>
+<div class="gal">
+<figure><img src="img/camp-tukuls.jpg" alt="Long-horned cattle crowded in a cattle camp beside thatched huts" loading="lazy"><figcaption>A cattle camp beside thatched tukuls</figcaption></figure>
+<figure><img src="img/pied-herd.jpg" alt="Herd of black-and-white Marial cattle" loading="lazy"><figcaption>Black-and-white Marial cattle in a herd</figcaption></figure>
+<figure><img src="img/camp-bull.jpg" alt="White bull with black and brown patches tied in a yard" loading="lazy"><figcaption>A prized multi-coloured bull</figcaption></figure>
+<figure><img src="img/herd.jpg" alt="Thousands of white cattle grazing across open land" loading="lazy"><figcaption>The herds the dealership buys from</figcaption></figure>
+</div>
+<p class="note">Photos supplied by the author.</p>
+</section>
+
+<section class="sec" style="border:0">
+<h2>Rearing sector: bulls and dowry cows</h2>
+<p class="lead">Browse animals by coat pattern and origin, by their Dinka names. Add them to a herd for rearing or for a marriage. Multi-coloured bulls like Marial and Maper carry a premium.</p>
+<div class="split">
+<div>
+<div class="filters">
+<select id="fType" aria-label="Animal type"><option value="">All animals</option><option value="R">Bulls for rearing</option><option value="D">Cows for dowry</option></select>
+<select id="fPat" aria-label="Coat pattern"></select>
+<select id="fReg" aria-label="Region"><option value="">All regions</option><option>Bahr el Ghazal</option><option>Upper Nile</option><option>Equatoria</option></select>
+</div>
+<div class="cat" id="cat"></div>
+<p class="note">Sample animals; the two Marial bulls show real photos. Coat names are Dinka: Marial, Maper, Mabil, Mawel and Manyang are among the most prized for rearing and marriage. Real listings would add photos and a health record.</p>
+</div>
+<div class="panel sticky">
+<h3>Herd builder</h3>
+<label class="sl" for="target">Head of cattle the family needs <span id="targetV"></span><input id="target" type="range" min="10" max="150" step="5"></label>
+<div class="prog" aria-hidden="true"><i id="progI"></i></div>
+<div class="note" id="progTxt"></div>
+<label class="sl" for="dest">Deliver to
+<select id="dest" style="width:100%;margin-top:6px"><option value="Juba">Juba</option><option value="Bahr el Ghazal">Family home in Bahr el Ghazal</option><option value="Upper Nile">Family home in Upper Nile</option><option value="Equatoria">Family home in Equatoria</option></select></label>
+<div class="tot" id="herdTot"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button type="button" id="fill">Fill the rest with standard cows</button><button type="button" id="clear">Clear herd</button></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Beef sector: weekly orders from Juba butchers</h2>
+<p class="lead">Regular butchers order by the week. Bigger standing orders earn a discount, which keeps them buying from us instead of the open market.</p>
+<div class="scroll"><table class="stack" id="butch"></table></div>
+<p class="note" id="butchNote"></p>
+</section>
+
+<section class="sec">
+<h2>Trucking: from the cattle camps to Juba</h2>
+<p class="lead">Transport is the biggest cost after the animals. Pick the source town in each region, the share of cattle from each, and whether we own the trucks.</p>
+<div class="split">
+<div class="panel">
+<h3>Where the cattle come from</h3>
+<div id="regions"></div>
+<h3 style="margin-top:16px">Trucks</h3>
+<div class="seg" id="truckMode"><button type="button" data-v="own">Own our trucks</button><button type="button" data-v="hire">Hire per trip</button></div>
+<label class="sl" for="diesel">Diesel price per litre <span id="dieselV"></span><input id="diesel" type="range" min="0.8" max="3" step="0.1"></label>
+<label class="sl" for="rear">Rearing and dowry sales per month <span id="rearV"></span><input id="rear" type="range" min="0" max="300" step="5"></label>
+</div>
+<div>
+<h3>Transport cost per head, by route</h3>
+<div class="bars" id="routeBars"></div>
+</div>
+</div>
+<div class="scroll"><table class="stack" id="tripTbl" style="margin-top:20px"></table></div>
+</section>
+
+<section class="sec">
+<h2>Under the hood: the cloud services that run the dealership</h2>
+<p class="lead">Few customers have smartphones or reliable internet, so the platform must work on basic phones too. Choose how each job is done and see what the cloud costs each month.</p>
+<div class="split">
+<div>
+<div id="choices"></div>
+</div>
+<div class="panel">
+<h3>Monthly cloud and software bill</h3>
+<div style="font-size:clamp(40px,5vw,56px);font-weight:900;line-height:1;margin:8px 0" id="cloudBig"></div>
+<p id="cloudTxt" style="margin:6px 0"></p>
+<div class="bars" id="costCompare"></div>
+</div>
+</div>
+<div class="scroll"><table class="stack" id="cloudTbl" style="margin-top:20px"></table></div>
+</section>
+
+<section class="sec">
+<h2>What the numbers say about the economics</h2>
+<div class="econ" id="econ" style="margin-top:20px"></div>
+</section>
+
+<section class="sec">
+<h2>Sources and assumptions</h2>
+<p class="note">Cattle prices vary by season, size and negotiation; the prices here are starting assumptions you can change. Lines marked “estimate” are my own approximations.</p>
+<ul class="src">
+<li>Average bride-price value of about $400 per head of cattle: <a href="https://www.eyeradio.org/bari-ranked-highest-dowry-paying-community-in-s-sudan-research/">Eye Radio on PeaceRep research</a>. Starting prices here: beef cow bought for $420 and sold for $600; rearing bulls priced from the catalogue average (plain bulls about $800, top coloured bulls up to about $1,500, bought at about 62% of the selling price); dowry cow $400 and $520 (estimates).</li>
+<li>Juba beef at 34,000 SSP per kg: <a href="https://www.eyeradio.org/?p=154094">Eye Radio</a>. Exchange rate 1 USD = 4,577 SSP (official, April 2026): <a href="https://repository.impact-initiatives.org/document/impact/357abf32/REACH_SSD_Factsheet_JMMI_April_2026.pdf">REACH JMMI</a>.</li>
+<li>Juba butchers depend on cattle from Pibor, Bahr el Ghazal and Eastern Equatoria; bad roads raise meat prices: <a href="https://www.eyeradio.org/ces-butchers-union-hikes-meat-price-amid-supply-cutoff-from-pibor/">Eye Radio</a>. Markets listed: Konyo-Konyo, Custom, Jebel, Suk Libya, Gudele.</li>
+<li>Dowry sizes: Nuer around 35 and Dinka around 100 head as a standard: <a href="https://issafrica.org/iss-today/the-complex-causes-of-cattle-raiding-in-south-sudan">ISS Africa</a>.</li>
+<li>Mobile money: m-Gurush (Zain), MTN MoMo and Digicash (Digitel): <a href="https://www.sudanspost.com/central-bank-to-pay-salaries-via-mobile-money-as-cash-crisis-deepens/">Sudans Post</a>; m-Gurush transaction cost about 4%: <a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/south-sudan-mobile-moneys-role-in-the-road-to-recovery/">GSMA</a>.</li>
+<li>13.8% of people online and 6.78 million mobile connections in late 2026: <a href="https://datareportal.com/reports/digital-2027-south-sudan">DataReportal</a>. Starlink holds 47% of internet provider share: <a href="https://pulse.internetsociety.org/en/reports/SS">Internet Society Pulse</a>.</li>
+<li>Cattle traders attacked on the Juba–Bor road and stolen cattle sold at Mogiri market near Juba: <a href="https://www.radiotamazuj.org/en/news/article/opinion-urgent-call-to-close-mogiri-cattle-market">Radio Tamazuj</a>.</li>
+<li>Dinka coat names and which are most valued: from the author's own knowledge as a Jieng (Dinka) South Sudanese. Top coloured bulls selling for up to about $1,500: the author's own market knowledge. The premium for each pattern (45–75% over a plain bull) is an estimate.</li>
+<li>Road distances to Juba, truck capacity of 25 head, fuel use of 0.35 L/km, checkpoint fees, crew, escort and truck costs are estimates. Cloud prices for African data-centre regions are estimated at about 25% above US list prices.</li>
+<li>Google Workspace $7, QuickBooks Simple Start $38, DocuSign Standard $30 per month (US list prices, November 2026). SMS to South Sudan and WhatsApp Business message prices are estimates.</li>
+</ul>
+</section>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RATE=4577;
+const S={cur:'USD',target:50,dest:'Juba',herd:[],fill:0,truck:'own',diesel:1.6,rear:60,
+ orders:{'Konyo-Konyo':6,'Custom':5,'Jebel':4,'Suk Libya':4,'Gudele':5},
+ reg:{'Bahr el Ghazal':{town:'Rumbek',share:50},'Upper Nile':{town:'Bor',share:30},'Equatoria':{town:'Torit',share:20}},
+ ch:{host:'aws',pay:'mm',msg:'wa',track:'gps'},T:6};
+const fmt=x=>{if(S.cur==='SSP'){const v=x*RATE;return (Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v).toLocaleString('en-US'))+' SSP'}return (x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US')};
+const fmt2=x=>S.cur==='SSP'?Math.round(x*RATE).toLocaleString('en-US')+' SSP':'$'+x.toFixed(2);
+const PRICE={beef:{buy:420,sell:600},R:{buy:500,sell:800},D:{buy:400,sell:520}};
+const TOWNS={'Bahr el Ghazal':{Rumbek:{km:400,x:330,y:275},Wau:{km:650,x:225,y:225},Aweil:{km:800,x:180,y:135}},
+ 'Upper Nile':{Bor:{km:200,x:505,y:330},Malakal:{km:900,x:570,y:105}},
+ 'Equatoria':{Torit:{km:140,x:565,y:452},Yei:{km:160,x:375,y:470},Kapoeta:{km:300,x:670,y:420}}};
+const JUBA={x:470,y:420};
+const CAP=25;
+const PAT=[
+ {n:'Marial',d:'white and black',p:1.75,bg:'radial-gradient(circle at 25% 40%,#111 0 20%,transparent 21%),radial-gradient(circle at 68% 62%,#111 0 24%,transparent 25%),radial-gradient(circle at 85% 18%,#111 0 11%,transparent 12%),#f3f2ec'},
+ {n:'Maper',d:'red and white',p:1.65,bg:'radial-gradient(circle at 30% 55%,#a3301b 0 22%,transparent 23%),radial-gradient(circle at 72% 35%,#a3301b 0 20%,transparent 21%),radial-gradient(circle at 88% 80%,#a3301b 0 10%,transparent 11%),#f3f0e8'},
+ {n:'Mabil',d:'brown and white',p:1.55,bg:'radial-gradient(circle at 22% 30%,#6e4123 0 18%,transparent 19%),radial-gradient(circle at 60% 70%,#6e4123 0 26%,transparent 27%),#f2eee4'},
+ {n:'Mawel',d:'grey and black',p:1.5,bg:'radial-gradient(circle at 30% 60%,#151515 0 20%,transparent 21%),radial-gradient(circle at 75% 30%,#151515 0 18%,transparent 19%),#8f8f89'},
+ {n:'Manyang',d:'black and brown',p:1.45,bg:'radial-gradient(circle at 28% 35%,#7a3b1c 0 20%,transparent 21%),radial-gradient(circle at 70% 68%,#7a3b1c 0 22%,transparent 23%),#151515'},
+ {n:'Plain black',d:'one colour',p:1.05,bg:'#161616'},
+ {n:'Plain red-brown',d:'one colour',p:1,bg:'#8a3d1f'}];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const REGS=['Bahr el Ghazal','Upper Nile','Equatoria'];
+const ANIMALS=Array.from({length:12},(_,i)=>{const t=i%3===2?'D':'R',pat=PAT[(i*3)%PAT.length],reg=REGS[Math.floor(rnd()*3)],age=2+Math.floor(rnd()*4);
+ const base=PRICE[t].sell*(t==='R'?pat.p:1+(pat.p-1)/3)*(0.92+rnd()*0.16);return{id:'JC-'+String(101+i),t,pat,reg,age,price:Math.round(base/10)*10}});
+ANIMALS[0].price=1500;ANIMALS[0].photo='img/marial-1.jpg';ANIMALS[7].photo='img/marial-2.jpg';
+{const bulls=ANIMALS.filter(a=>a.t==='R'),avg=bulls.reduce((x,a)=>x+a.price,0)/bulls.length;PRICE.R.sell=Math.round(avg/10)*10;PRICE.R.buy=Math.round(PRICE.R.sell*0.625/10)*10;}
+const CHOICES=[
+ {id:'host',L:'IaaS',n:'Website and database hosting',o:[
+  {id:'aws',n:'AWS, Cape Town region',c:m=>38+18+m.photosGB*.03+m.views*.0015,d:'server, managed database, photo storage (estimate)'},
+  {id:'az',n:'Azure, South Africa North',c:m=>38+19+m.photosGB*.025+m.views*.0014,d:'server, managed database, photo storage (estimate)'},
+  {id:'gcp',n:'Google Cloud, Johannesburg',c:m=>31+20+m.photosGB*.026+m.views*.0016,d:'server, managed database, photo storage (estimate)'}]},
+ {id:'msg',L:'PaaS',n:'Order alerts to customers',o:[
+  {id:'sms',n:'SMS through Twilio',c:m=>m.msgs*.2+15,d:'≈$0.20 per text to South Sudan (estimate); works on any phone'},
+  {id:'wa',n:'WhatsApp Business',c:m=>m.msgs*.01+m.msgs*.1*.2,d:'≈$0.01 per message, SMS fallback for 10% (estimate)'}]},
+ {id:'track',L:'SaaS',n:'Truck tracking',o:[
+  {id:'gps',n:'GPS trackers + Google Maps',c:m=>m.trucks*15,d:'$15 per truck per month (estimate); maps within free tier'},
+  {id:'phone',n:'Driver phone app only',c:()=>0,d:'free, but drops out where there is no signal'}]},
+ {id:'pay',L:'Pay',n:'Customer payments',o:[
+  {id:'mm',n:'Mobile money (m-Gurush, MoMo)',c:m=>m.rev*.04*.6,d:'≈4% on the 60% paid by mobile money'},
+  {id:'cash',n:'Cash on delivery only',c:m=>m.rev*.015+m.trucks*120,d:'cash counting, escorts and theft risk (estimate)'}]}];
+const FIXED=[
+ {n:'Team email, docs and calendar',L:'SaaS',v:'Google Workspace',c:()=>7*S.T,d:()=>S.T+' users × $7'},
+ {n:'Accounting and payouts to herders',L:'SaaS',v:'QuickBooks Simple Start',c:()=>38,d:()=>'flat plan'},
+ {n:'Sale contracts and dowry delivery agreements',L:'SaaS',v:'DocuSign Standard',c:()=>30,d:()=>'1 user'},
+ {n:'Depot internet in Juba',L:'IaaS',v:'Starlink satellite kit',c:()=>50,d:()=>'monthly service (estimate)'}];
+
+function routeCost(km){const fuel=2*km*.35*S.diesel,cps=Math.ceil(km/50)*25,days=Math.max(1,Math.ceil(2*km/250)),crew=days*(40+2*30);
+ const truck=S.truck==='own'?2*km*.3:2*km*1.5;return{fuel,cps,crew,truck,days,trip:fuel+cps+crew+truck}}
+function model(){const beefWeek=Object.values(S.orders).reduce((a,b)=>a+b,0),beef=Math.round(beefWeek*4.33),rear=S.rear,heads=beef+rear;
+ const regs=REGS.map(r=>{const t=TOWNS[r][S.reg[r].town],sh=S.reg[r].share/100,h=Math.round(heads*sh),rc=routeCost(t.km),trips=Math.ceil(h/CAP);
+  const loss=h*0.015*(t.km/400)*PRICE.beef.buy;return{r,town:S.reg[r].town,km:t.km,h,trips,rc,cost:trips*rc.trip+loss,loss,perHead:h?(trips*rc.trip+loss)/h:rc.trip/CAP}});
+ const tripDays=regs.reduce((a,g)=>a+g.trips*g.rc.days,0),trucks=Math.max(1,Math.ceil(tripDays/26));
+ let transport=regs.reduce((a,g)=>a+g.cost,0);if(S.truck==='own')transport+=trucks*1000;
+ const disc=Object.values(S.orders).reduce((a,w)=>a+w*4.33*PRICE.beef.sell*(w>=10?.06:w>=5?.03:0),0);
+ const rearMix=rear*0.4,dowMix=rear*0.6;
+ const rev=beef*PRICE.beef.sell-disc+rearMix*PRICE.R.sell+dowMix*PRICE.D.sell;
+ const cogs=beef*PRICE.beef.buy+rearMix*PRICE.R.buy+dowMix*PRICE.D.buy;
+ const m={beef,rear,heads,regs,trucks,transport,rev,cogs,disc,photosGB:(rear*3)*4*.002+2,views:heads*60,msgs:(beefWeek*4.33/2+rear)*4+regs.reduce((a,g)=>a+g.trips,0)*6};
+ const lines=CHOICES.map(c=>{const o=c.o.find(x=>x.id===S.ch[c.id]);return{n:c.n,L:c.L,v:o.n,c:o.c(m),d:o.d}}).concat(FIXED.map(f=>({n:f.n,L:f.L,v:f.v,c:f.c(),d:f.d()})));
+ const pay=lines.find(l=>l.L==='Pay').c,cloud=lines.filter(l=>l.L!=='Pay').reduce((a,l)=>a+l.c,0);
+ return{...m,lines,pay,cloud,profit:rev-cogs-transport-cloud-pay}}
+
+function drawMap(m){const s=$('map'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const zones=[['Bahr el Ghazal',90,70,330,300],['Upper Nile',440,40,290,330],['Equatoria',300,380,440,130]];
+ let g=`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,.12)" stroke-width="3"/></pattern></defs>`;
+ g+=zones.map(([n,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="url(#hatch)" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 6"/><text x="${x+18}" y="${y+30}" fill="#fff" font-size="17" font-weight="800">${n}</text>`).join('');
+ m.regs.forEach((r,i)=>{const t=TOWNS[r.r][r.town],w=Math.max(2,Math.min(12,r.h/12)),path=`M${t.x},${t.y} Q${(t.x+JUBA.x)/2+(i-1)*30},${(t.y+JUBA.y)/2-30} ${JUBA.x},${JUBA.y}`;
+  g+=`<path id="rt${i}" d="${path}" fill="none" stroke="#efe6d2" stroke-width="${w}" stroke-linecap="round" opacity=".9"/>`;
+  if(r.h&&!reduce)g+=`<rect x="-9" y="-6" width="18" height="12" rx="2" fill="#8c3f1e" stroke="#fff" stroke-width="2"><animateMotion dur="${4+r.km/150}s" repeatCount="indefinite" rotate="auto"><mpath href="#rt${i}"/></animateMotion></rect>`;
+  for(const [tn,tt] of Object.entries(TOWNS[r.r])){const on=tn===r.town;g+=`<circle cx="${tt.x}" cy="${tt.y}" r="${on?7:4}" fill="${on?'#fff':'rgba(255,255,255,.5)'}"/><text x="${tt.x+10}" y="${tt.y-8}" fill="#fff" font-size="${on?15:12}" font-weight="${on?700:400}" opacity="${on?1:.7}">${tn}${on?` · ${r.km} km · ${r.h} head`:''}</text>`}});
+ g+=`<circle cx="${JUBA.x}" cy="${JUBA.y}" r="13" fill="#fff"/><circle cx="${JUBA.x}" cy="${JUBA.y}" r="6" fill="#2e5e3a"/><text x="${JUBA.x-20}" y="${JUBA.y+34}" fill="#fff" font-size="20" font-weight="900" text-anchor="end">Juba</text>`;
+ g+=`<text x="10" y="512" fill="rgba(255,255,255,.7)" font-size="12">Schematic, not to scale. Road distances to Juba are estimates.</text>`;
+ s.innerHTML=g}
+
+function herdStats(){const picked=S.herd.map(id=>ANIMALS.find(a=>a.id===id));const n=picked.length+S.fill;
+ const animals=picked.reduce((a,x)=>a+x.price,0)+S.fill*PRICE.D.sell;let del=0;
+ if(S.dest!=='Juba'){const t=TOWNS[S.dest][S.reg[S.dest].town];del=Math.ceil(n/CAP)*routeCost(t.km).trip}
+ return{picked,n,animals,del}}
+function renderCat(){const ft=$('fType').value,fp=$('fPat').value,fr=$('fReg').value;
+ $('cat').innerHTML=ANIMALS.filter(a=>(!ft||a.t===ft)&&(!fp||a.pat.n===fp)&&(!fr||a.reg===fr)).map(a=>{const on=S.herd.includes(a.id);
+  return`<div class="cow${on?' on':''}">${a.photo?`<img class="coat" style="object-position:center 25%" src="${a.photo}" alt="${a.pat.n} bull, ${a.pat.d}" loading="lazy">`:`<div class="coat" style="background:${a.pat.bg}" role="img" aria-label="${a.pat.n}, ${a.pat.d} coat"></div>`}<div class="in"><span class="tag ${a.t}">${a.t==='R'?'Bull for rearing':'Cow for dowry'}</span><b>${a.pat.n}</b><small>${a.pat.d}</small><small>${a.id} · ${a.age} years · ${a.reg}</small><span class="pr">${fmt(a.price)}</span></div><button type="button" data-id="${a.id}" aria-pressed="${on}">${on?'In herd':'Add to herd'}</button></div>`}).join('')||'<p class="note">No animals match. Clear a filter to see more.</p>'}
+function render(o={}){const m=model(),h=herdStats();
+ $('hRev').textContent=fmt(m.rev);$('hProfit').textContent=fmt(m.profit);$('hHeads').textContent=m.heads.toLocaleString();$('hCloud').textContent=fmt(m.cloud);
+ $('cUSD').setAttribute('aria-pressed',S.cur==='USD');$('cSSP').setAttribute('aria-pressed',S.cur==='SSP');
+ drawMap(m);renderCat();
+ $('target').value=S.target;$('targetV').textContent=S.target;$('dest').value=S.dest;
+ $('progI').style.width=Math.min(100,h.n/S.target*100)+'%';
+ $('progTxt').textContent=h.n>=S.target?`Herd complete: ${h.n} head.`:`${h.n} of ${S.target} head chosen. ${S.target-h.n} to go.`;
+ $('herdTot').innerHTML=`<span>${h.picked.length} chosen animal${h.picked.length===1?'':'s'}</span><span class="n">${fmt(h.picked.reduce((a,x)=>a+x.price,0))}</span><span>${S.fill} standard dowry cows × ${fmt(PRICE.D.sell)}</span><span class="n">${fmt(S.fill*PRICE.D.sell)}</span><span>Delivery ${S.dest==='Juba'?'in Juba':'to '+S.dest}</span><span class="n">${S.dest==='Juba'?'included':fmt(h.del)}</span><span class="big">Total</span><span class="n big">${fmt(h.animals+h.del)}</span>`;
+ const yieldKg=120,meat=yieldKg*34000/RATE;
+ if(o.keep!=='butch')$('butch').innerHTML=`<thead><tr><th>Market</th><th>Head per week</th><th class="n">Discount</th><th class="n">Price per head</th><th class="n">Monthly bill</th></tr></thead><tbody>`+
+  Object.entries(S.orders).map(([k,w])=>{const d=w>=10?.06:w>=5?.03:0,p=PRICE.beef.sell*(1-d);return`<tr><td><b>${k}</b></td><td><div style="display:flex;gap:10px;align-items:center"><input type="range" min="0" max="20" value="${w}" data-mk="${k}" aria-label="${k} head per week"><b>${w}</b></div></td><td class="n">${d?d*100+'%':'none'}</td><td class="n">${fmt(p)}</td><td class="n">${fmt(p*w*4.33)}</td></tr>`}).join('')+
+  `</tbody><tfoot><tr><td colspan="4">${m.beef} head a month to butchers</td><td class="n">${fmt(m.beef*PRICE.beef.sell-m.disc)}</td></tr></tfoot>`;
+ $('butchNote').textContent=`A butcher who pays ${fmt(PRICE.beef.sell)} for a cow yielding about ${yieldKg} kg of meat can sell it for about ${fmt(meat)} at Juba's 34,000 SSP a kilo, before labour, rent and the union's fees. Discounts: 3% at 5 head a week, 6% at 10.`;
+ if(o.keep!=='regions')$('regions').innerHTML=REGS.map(r=>`<label class="sl" style="margin-bottom:4px">${r} <span>${S.reg[r].share}%</span><input type="range" min="0" max="100" step="5" value="${S.reg[r].share}" data-reg="${r}" aria-label="Share from ${r}"></label><select data-town="${r}" aria-label="Source town in ${r}" style="width:100%">${Object.entries(TOWNS[r]).map(([t,v])=>`<option value="${t}"${t===S.reg[r].town?' selected':''}>${t}, about ${v.km} km</option>`).join('')}</select>`).join('')+
+  `<p class="note">Shares add to ${REGS.reduce((a,r)=>a+S.reg[r].share,0)}%${REGS.reduce((a,r)=>a+S.reg[r].share,0)!==100?'; adjust them to total 100%':''}.</p>`;
+ for(const b of $('truckMode').children)b.setAttribute('aria-pressed',b.dataset.v===S.truck);
+ $('diesel').value=S.diesel;$('dieselV').textContent=fmt2(S.diesel);$('rear').value=S.rear;$('rearV').textContent=S.rear;
+ const maxPH=Math.max(...m.regs.map(g=>g.perHead),1);
+ $('routeBars').innerHTML=m.regs.map(g=>`<div class="row"><span>${g.town}</span><div class="bar"><i style="width:${g.perHead/maxPH*100}%;background:var(--hide)"></i></div><span>${fmt2(g.perHead)}</span></div>`).join('')+`<p class="note">Per head, with a full truck of ${CAP}. ${S.truck==='own'?`Plus ${m.trucks} owned truck${m.trucks>1?'s':''} at $1,000 a month each for repayment and insurance (estimate).`:'Hired trucks at $1.50 per km, both ways (estimate).'}</p>`;
+ $('tripTbl').innerHTML=`<thead><tr><th>Route</th><th class="n">Trips</th><th class="n">Fuel</th><th class="n">Checkpoints</th><th class="n">Crew and escort</th><th class="n">Truck</th><th class="n">Per trip</th></tr></thead><tbody>`+
+  m.regs.map(g=>`<tr><td>${g.town} to Juba</td><td class="n">${g.trips}</td><td class="n">${fmt(g.rc.fuel)}</td><td class="n">${fmt(g.rc.cps)}</td><td class="n">${fmt(g.rc.crew)}</td><td class="n">${fmt(g.rc.truck)}</td><td class="n">${fmt(g.rc.trip)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="6">Transport this month, with 1.5% of cattle lost per 400 km</td><td class="n">${fmt(m.transport)}</td></tr></tfoot>`;
+ $('choices').innerHTML=CHOICES.map(c=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><span class="pill L-${c.L}">${c.L==='Pay'?'Payments':c.L}</span> <b>${c.n}</b><div class="seg" data-ch="${c.id}">${c.o.map(o=>`<button type="button" data-v="${o.id}" aria-pressed="${S.ch[c.id]===o.id}">${o.n}<br><small>${fmt(o.c(m))}/mo</small></button>`).join('')}</div></div>`).join('');
+ $('cloudBig').textContent=fmt(m.cloud);
+ $('cloudTxt').textContent=`That is ${fmt2(m.cloud/Math.max(1,m.heads))} per head delivered, against ${fmt2(m.transport/Math.max(1,m.heads))} for trucking. Payment fees add ${fmt(m.pay)}.`;
+ const parts=[['Animals bought',m.cogs,'var(--mute)'],['Trucking',m.transport,'var(--hide)'],['Payment fees',m.pay,'var(--ink)'],['Cloud and software',m.cloud,'var(--grass)']],mx=Math.max(...parts.map(p=>p[1]));
+ $('costCompare').innerHTML='<p class="note" style="margin:12px 0 0">Where the money goes each month</p>'+parts.map(([n,v,c])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${v/mx*100}%;background:${c}"></i></div><span>${fmt(v)}</span></div>`).join('');
+ $('cloudTbl').innerHTML=`<thead><tr><th>Job</th><th>Service</th><th>Layer</th><th>How it is priced</th><th class="n">Per month</th></tr></thead><tbody>`+m.lines.map(l=>`<tr><td>${l.n}</td><td>${l.v}</td><td><span class="pill L-${l.L}">${l.L==='Pay'?'Payments':l.L}</span></td><td>${l.d}</td><td class="n">${fmt(l.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="4">Cloud and software, excluding payment fees</td><td class="n">${fmt(m.cloud)}</td></tr></tfoot>`;
+ const prem=(PRICE.R.sell/PRICE.beef.sell-1)*100,margB=PRICE.beef.sell-PRICE.beef.buy,margR=PRICE.R.sell-PRICE.R.buy;
+ $('econ').innerHTML=[
+  ['Two markets, one animal: segmentation and price discrimination',`Butchers pay for meat, so beef cattle sell near a commodity price (${fmt(PRICE.beef.sell)}) and compete with imports. Families pay for colour, pattern and pride, so the average rearing bull in the catalogue (${fmt(PRICE.R.sell)}) sells for about ${Math.round(prem)}% more than a beef cow, and the most prized coats, Marial (white and black) and Maper (red and white), sell for up to about $1,500, nearly twice a plain bull. Margin per head: ${fmt(margB)} on beef, ${fmt(margR)} on rearing bulls. The beef sector brings steady volume; the rearing sector brings the profit.`],
+  ['Trust and information: the “lemons” problem',`A family in Bor cannot inspect a bull in Rumbek, and Juba markets have been linked to stolen cattle. Each listing's photos, verified origin, health record and seller history let buyers trust what they cannot see, and a signed sale record protects them from buying a raided animal. Trust is the dealership's real product.`],
+  ['Transport is the binding constraint',`Trucking costs ${fmt(m.transport)} this month, ${fmt2(m.transport/Math.max(1,m.heads))} per head. Longer routes, checkpoints and diesel prices decide which regions are worth buying from. Owning trucks is a fixed cost that pays off only at steady volume; hiring keeps costs variable while the business is small.`],
+  ['Why the cloud fits South Sudan',`The whole technology stack costs ${fmt(m.cloud)} a month with no servers to buy, no power supply to protect and no IT staff, under ${Math.max(0.1,(m.cloud/Math.max(1,m.rev)*100)).toFixed(1)}% of revenue. Building a data centre in Juba would be a huge sunk cost. Renting from Cape Town or Johannesburg turns it into a small monthly bill that grows only with sales.`],
+  ['Mobile money versus cash',`Mobile money is cheaper and safer to move than cash on long routes, but liquidity problems have made some customers wary of it. Accepting both, with mobile money for butchers' weekly bills and cash for rural sellers, is a hedge. Compare the two payment options above to see the trade-off.`],
+  ['A two-sided platform with network effects',`Herders join because buyers are there, and buyers come because the herds are listed there. Every regular butcher's order fills more trucks, which lowers the cost per head and lets the dealership pay herders better prices. Volume discounts keep butchers loyal.`]
+ ].map(([t,p])=>`<div class="panel"><h3>${t}</h3><p>${p}</p></div>`).join('');
+ try{localStorage.setItem('junub',JSON.stringify(S))}catch(e){}}
+try{const sv=JSON.parse(localStorage.getItem('junub')||'null');if(sv&&sv.reg&&sv.orders)Object.assign(S,sv)}catch(e){}
+$('fPat').innerHTML='<option value="">All coat patterns</option>'+PAT.map(p=>`<option value="${p.n}">${p.n} (${p.d})</option>`).join('');
+['fType','fPat','fReg'].forEach(id=>$(id).addEventListener('change',renderCat));
+$('cat').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;S.herd=S.herd.includes(id)?S.herd.filter(x=>x!==id):S.herd.concat(id);render()});
+$('target').addEventListener('input',e=>{S.target=+e.target.value;render()});
+$('dest').addEventListener('change',e=>{S.dest=e.target.value;render()});
+$('fill').addEventListener('click',()=>{S.fill=Math.max(0,S.target-S.herd.length);render()});
+$('clear').addEventListener('click',()=>{S.herd=[];S.fill=0;render()});
+$('butch').addEventListener('input',e=>{const k=e.target.dataset.mk;if(k){S.orders[k]=+e.target.value;e.target.nextElementSibling.textContent=S.orders[k];render({keep:'butch'})}});
+$('butch').addEventListener('change',e=>{const k=e.target.dataset.mk;if(k){render();const el=document.querySelector(`[data-mk="${k}"]`);if(el)el.focus()}});
+$('regions').addEventListener('input',e=>{const r=e.target.dataset.reg;if(r){S.reg[r].share=+e.target.value;e.target.previousElementSibling.textContent=S.reg[r].share+'%';render({keep:'regions'})}});
+$('regions').addEventListener('change',e=>{const t=e.target.dataset.town,r=e.target.dataset.reg;if(t){S.reg[t].town=e.target.value;render()}else if(r){render();const el=document.querySelector(`[data-reg="${r}"]`);if(el)el.focus()}});
+$('truckMode').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){S.truck=v;render()}});
+$('diesel').addEventListener('input',e=>{S.diesel=+e.target.value;render()});
+$('rear').addEventListener('input',e=>{S.rear=+e.target.value;render()});
+$('choices').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'),seg=e.target.closest('[data-ch]');if(b&&seg){S.ch[seg.dataset.ch]=b.dataset.v;render()}});
+$('cUSD').addEventListener('click',()=>{S.cur='USD';render()});$('cSSP').addEventListener('click',()=>{S.cur='SSP';render()});
+render();
+}
+</script>
+</body>
+</html>

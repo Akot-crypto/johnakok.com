@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Junub Cattle Dealership">
+<g>
+  <circle cx="100" cy="100" r="98" fill="#2e5e3a"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#efe6d2" stroke-width="2"/>
+  <!-- lyre horns -->
+  <path d="M86 88 C60 78 40 52 50 20 C52 13 59 13 59 20 C56 46 70 66 94 76 Z" fill="#efe6d2"/>
+  <path d="M114 88 C140 78 160 52 150 20 C148 13 141 13 141 20 C144 46 130 66 106 76 Z" fill="#efe6d2"/>
+  <path d="M50 20 C52 13 59 13 59 20 C58 27 57 32 57 37 C53 32 49 27 50 20 Z" fill="#1a1a1a"/>
+  <path d="M150 20 C148 13 141 13 141 20 C142 27 143 32 143 37 C147 32 151 27 150 20 Z" fill="#1a1a1a"/>
+  <!-- ears -->
+  <path d="M84 96 C72 92 60 96 54 104 C64 110 76 108 86 104 Z" fill="#111"/>
+  <path d="M116 96 C128 92 140 96 146 104 C136 110 124 108 114 104 Z" fill="#fff"/>
+  <!-- face -->
+  <path d="M82 82 C94 74 106 74 118 82 C119 104 116 128 113 150 C109 168 91 168 87 150 C84 128 81 104 82 82 Z" fill="#fff"/>
+  <!-- Marial patch -->
+  <path d="M82 82 C90 77 97 76 101 78 C102 92 99 104 93 112 C88 118 84 120 83 120 C81 106 81 94 82 82 Z" fill="#111"/>
+  <!-- eyes -->
+  <ellipse cx="91" cy="100" rx="3.6" ry="2.8" fill="#efe6d2"/><ellipse cx="91" cy="100" rx="2" ry="2" fill="#111"/>
+  <ellipse cx="109" cy="100" rx="3.2" ry="2.4" fill="#111"/>
+  <!-- muzzle -->
+  <path d="M88 146 C92 140 108 140 112 146 C114 156 108 164 100 164 C92 164 86 156 88 146 Z" fill="#d8c3b5"/>
+  <ellipse cx="95" cy="153" rx="2.4" ry="3.2" fill="#6b4f45"/>
+  <ellipse cx="105" cy="153" rx="2.4" ry="3.2" fill="#6b4f45"/>
+</g>
+<text x="222" y="98" font-family="Archivo, 'DejaVu Sans', Arial, sans-serif" font-weight="900" font-size="62" fill="#2e5e3a" textLength="398" lengthAdjust="spacingAndGlyphs">Junub Cattle</text>
+<text x="224" y="146" font-family="Archivo, 'DejaVu Sans', Arial, sans-serif" font-weight="600" font-size="30" fill="#111" textLength="396" lengthAdjust="spacingAndGlyphs">Dealership · Juba, South Sudan</text>
+</svg>
