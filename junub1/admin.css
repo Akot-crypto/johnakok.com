@@ -1,0 +1,773 @@
+/* =====================================================
+   JUNUB CATTLE DEALERSHIP
+   ECON 3270 FINAL PROJECT
+   Administration Portal Stylesheet
+   ===================================================== */
+
+/* GLOBAL DESIGN VARIABLES */
+
+:root {
+    --green: #153b2c;
+    --green-dark: #102d22;
+    --green-light: #e6efe9;
+    --gold: #d4aa63;
+    --gold-dark: #956c25;
+    --cream: #f5f1e7;
+    --white: #ffffff;
+    --text: #182c26;
+    --muted: #65736d;
+    --border: #ded8c9;
+    --red: #b91c1c;
+    --shadow: 0 8px 30px rgba(21, 59, 44, 0.08);
+}
+
+/* RESET AND GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--green-dark);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 12px 0 20px;
+}
+
+h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    margin: 10px 0 24px;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+a {
+    color: var(--green);
+}
+
+.eyebrow {
+    display: block;
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   ADMINISTRATION HEADER
+   ===================================================== */
+
+.admin-header {
+    background: var(--green);
+    color: var(--white);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand h2 {
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.brand span {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-header nav a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+.admin-header nav a:hover {
+    color: var(--gold);
+}
+
+#logoutButton {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* =====================================================
+   MAIN PAGE LAYOUT
+   ===================================================== */
+
+main {
+    max-width: 1300px;
+    margin: auto;
+    padding: 55px 25px 80px;
+    min-height: 80vh;
+}
+
+/* =====================================================
+   ADMINISTRATOR LOGIN
+   ===================================================== */
+
+.login-section {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--gold);
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+.login-card h1 {
+    font-size: 34px;
+}
+
+.login-card > p {
+    color: var(--muted);
+}
+
+#loginForm {
+    margin-top: 25px;
+}
+
+#loginForm label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+#loginForm input {
+    margin-bottom: 20px;
+}
+
+#loginButton {
+    width: 100%;
+    margin-top: 5px;
+    padding: 15px;
+}
+
+#loginStatus {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.security-notice {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* =====================================================
+   FORM ELEMENTS
+   ===================================================== */
+
+input,
+select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #cbd2cd;
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(21, 59, 44, 0.12);
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* =====================================================
+   DASHBOARD HEADER
+   ===================================================== */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#adminIdentity {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   BUSINESS STATISTICS
+   ===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--green);
+    font-size: 36px;
+    margin-top: 12px;
+}
+
+#adminPending {
+    color: #a16207;
+}
+
+#adminApproved {
+    color: #15803d;
+}
+
+#adminRejected {
+    color: #b91c1c;
+}
+
+#adminCompleted {
+    color: #1d4ed8;
+}
+
+/* =====================================================
+   CLOUD CONNECTION STATUS
+   ===================================================== */
+
+.connection-status {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 18px 22px;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    color: #15803d;
+}
+
+.error-message {
+    color: #b91c1c;
+}
+
+.warning-message {
+    color: #a16207;
+}
+
+/* =====================================================
+   INQUIRY MANAGEMENT
+   ===================================================== */
+
+.management-section {
+    margin-top: 50px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.filter-grid label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.filter-grid input,
+.filter-grid select {
+    display: block;
+    margin-top: 8px;
+}
+
+#adminOrderCount {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#adminOrders {
+    display: grid;
+    gap: 20px;
+}
+
+/* =====================================================
+   INDIVIDUAL INQUIRY CARDS
+   ===================================================== */
+
+.admin-order-card,
+.inquiry-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.order-header,
+.inquiry-header,
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.order-header h3,
+.inquiry-header h3,
+.dashboard-header h3 {
+    margin: 0;
+}
+
+.order-meta,
+.inquiry-meta {
+    font-size: 13px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.order-details,
+.inquiry-details,
+.admin-order-card pre,
+.inquiry-card pre {
+    background: #faf9f5;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   INQUIRY STATUS BADGES
+   ===================================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-pending {
+    background: #fef0c7;
+    color: #946200;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-completed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-unknown {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* =====================================================
+   ADMINISTRATOR ACTION BUTTONS
+   ===================================================== */
+
+.order-actions,
+.admin-actions,
+.inquiry-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.approve-button,
+.btn-approve {
+    background: #15803d;
+}
+
+.approve-button:hover:not(:disabled),
+.btn-approve:hover:not(:disabled) {
+    background: #166534;
+}
+
+.reject-button,
+.btn-reject {
+    background: #b91c1c;
+}
+
+.reject-button:hover:not(:disabled),
+.btn-reject:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+.complete-button,
+.btn-complete {
+    background: #1d4ed8;
+}
+
+.complete-button:hover:not(:disabled),
+.btn-complete:hover:not(:disabled) {
+    background: #1e40af;
+}
+
+.download-button,
+.btn-download {
+    background: var(--white);
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.download-button:hover:not(:disabled),
+.btn-download:hover:not(:disabled) {
+    background: var(--green-light);
+}
+
+.empty-state {
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =====================================================
+   BUSINESS OPERATIONS WORKFLOW
+   ===================================================== */
+
+.workflow-section {
+    margin-top: 70px;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.workflow-step {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.workflow-step > strong {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.workflow-step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================================
+   CLOUD INFRASTRUCTURE INFORMATION
+   ===================================================== */
+
+.infrastructure-section {
+    margin-top: 70px;
+}
+
+.infrastructure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.infrastructure-grid article {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    border-top: 4px solid var(--gold);
+}
+
+.infrastructure-grid h3 {
+    color: var(--green);
+}
+
+.infrastructure-grid p {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   ACADEMIC DEMONSTRATION NOTICE
+   ===================================================== */
+
+.academic-notice {
+    margin-top: 50px;
+    background: #eee2c4;
+    border: 1px solid #d8c79f;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.academic-notice strong {
+    color: #79551d;
+}
+
+.academic-notice p {
+    font-size: 14px;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer p:last-child {
+    color: var(--gold);
+}
+
+/* =====================================================
+   TABLET RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .infrastructure-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    main {
+        padding: 30px 16px 50px;
+    }
+
+    .admin-header {
+        padding: 18px;
+    }
+
+    .admin-header nav {
+        gap: 12px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card strong {
+        font-size: 30px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow,
+    .infrastructure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-order-card,
+    .inquiry-card {
+        padding: 20px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+    }
+
+    #refreshAdmin {
+        width: 100%;
+    }
+
+    .order-actions button,
+    .admin-actions button,
+    .inquiry-actions button {
+        flex: 1 1 130px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* =====================================================
+   END OF ADMINISTRATION STYLESHEET
+   ===================================================== */
