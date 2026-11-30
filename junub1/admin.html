@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>JCD | Administration Portal</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script type="module" src="admin.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ADMINISTRATION HEADER -->
+
+    <header class="admin-header">
+
+        <div class="brand">
+
+            <h2>♧ JUNUB CATTLE</h2>
+
+            <span>DEALERSHIP · ADMINISTRATION</span>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">Customer website</a>
+
+            <button id="logoutButton" hidden>
+                Sign out
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- ADMINISTRATOR LOGIN -->
+
+        <section id="loginSection" class="login-section">
+
+            <div class="login-card">
+
+                <span class="eyebrow">
+                    RESTRICTED ACCESS
+                </span>
+
+                <h1>Administrator login</h1>
+
+                <p>
+                    Sign in to manage Junub Cattle Dealership
+                    inquiries and business operations.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="adminEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter administrator email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="adminPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" id="loginButton">
+                        Sign in securely
+                    </button>
+
+                </form>
+
+                <p id="loginStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="security-notice">
+
+                    Protected by Firebase Authentication
+                    and Cloud Firestore security rules.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMINISTRATOR DASHBOARD -->
+
+        <section id="adminDashboard" hidden>
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        BUSINESS MANAGEMENT SYSTEM
+                    </span>
+
+                    <h1>Administration dashboard</h1>
+
+                    <p id="adminIdentity"></p>
+
+                </div>
+
+                <button id="refreshAdmin" type="button">
+                    Refresh dashboard
+                </button>
+
+            </div>
+
+            <p>
+                Monitor customer inquiries, manage approval
+                decisions and track dealership operations.
+            </p>
+
+            <!-- BUSINESS STATISTICS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <span>Total inquiries</span>
+
+                    <strong id="adminTotal">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Pending inquiries</span>
+
+                    <strong id="adminPending">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Approved inquiries</span>
+
+                    <strong id="adminApproved">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Rejected inquiries</span>
+
+                    <strong id="adminRejected">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Completed inquiries</span>
+
+                    <strong id="adminCompleted">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Herd inquiries</span>
+
+                    <strong id="adminHerd">—</strong>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span>Wholesale inquiries</span>
+
+                    <strong id="adminWholesale">—</strong>
+
+                </article>
+
+            </div>
+
+            <!-- CLOUD CONNECTION STATUS -->
+
+            <p id="adminStatus"
+               class="connection-status"
+               role="status"
+               aria-live="polite">
+
+                Waiting for cloud connection.
+
+            </p>
+
+            <!-- INQUIRY MANAGEMENT -->
+
+            <section class="management-section">
+
+                <span class="eyebrow">
+                    CUSTOMER RELATIONSHIP MANAGEMENT
+                </span>
+
+                <h2>Manage customer inquiries</h2>
+
+                <div class="filter-grid">
+
+                    <label>
+
+                        Inquiry type
+
+                        <select id="typeFilter">
+
+                            <option value="all">
+                                All inquiry types
+                            </option>
+
+                            <option value="herd">
+                                Herd inquiries
+                            </option>
+
+                            <option value="wholesale">
+                                Wholesale inquiries
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Inquiry status
+
+                        <select id="statusFilter">
+
+                            <option value="all">
+                                All statuses
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="approved">
+                                Approved
+                            </option>
+
+                            <option value="rejected">
+                                Rejected
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Search inquiries
+
+                        <input
+                            type="search"
+                            id="searchOrders"
+                            placeholder="Reference, market or destination"
+                        >
+
+                    </label>
+
+                </div>
+
+                <p id="adminOrderCount"></p>
+
+                <!-- DYNAMIC FIRESTORE RECORDS -->
+
+                <div id="adminOrders"></div>
+
+            </section>
+
+            <!-- ADMINISTRATIVE WORKFLOW -->
+
+            <section class="workflow-section">
+
+                <span class="eyebrow">
+                    BUSINESS OPERATIONS
+                </span>
+
+                <h2>Inquiry management workflow</h2>
+
+                <div class="workflow">
+
+                    <div class="workflow-step">
+
+                        <strong>01</strong>
+
+                        <h3>Customer submission</h3>
+
+                        <p>
+                            Customer prepares and submits
+                            a demonstration inquiry.
+                        </p>
+
+                    </div>
+
+                    <div class="workflow-step">
+
+                        <strong>02</strong>
+
+                        <h3>Cloud storage</h3>
+
+                        <p>
+                            Firebase stores the inquiry
+                            with a unique reference number.
+                        </p>
+
+                    </div>
+
+                    <div class="workflow-step">
+
+                        <strong>03</strong>
+
+                        <h3>Administrator review</h3>
+
+                        <p>
+                            Authorized administrator approves
+                            or rejects the inquiry.
+                        </p>
+
+                    </div>
+
+                    <div class="workflow-step">
+
+                        <strong>04</strong>
+
+                        <h3>Completion</h3>
+
+                        <p>
+                            Approved demonstration inquiries
+                            can be marked as completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CLOUD INFRASTRUCTURE -->
+
+            <section class="infrastructure-section">
+
+                <span class="eyebrow">
+                    ECON 3270 · CLOUD INFRASTRUCTURE
+                </span>
+
+                <h2>Cloud system information</h2>
+
+                <div class="infrastructure-grid">
+
+                    <article>
+
+                        <h3>Website hosting</h3>
+
+                        <p>GitHub Pages</p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Cloud database</h3>
+
+                        <p>Google Cloud Firestore</p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Database region</h3>
+
+                        <p>Johannesburg, South Africa</p>
+
+                        <p>africa-south1</p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Authentication</h3>
+
+                        <p>Firebase Authentication</p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Access control</h3>
+
+                        <p>UID-based administrator authorization</p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Audit information</h3>
+
+                        <p>Administrator UID and last update timestamp</p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <div class="academic-notice">
+
+                <strong>Academic demonstration only</strong>
+
+                <p>
+                    This system is an ECON 3270 cloud computing
+                    prototype. No real cattle purchases, payments,
+                    financial obligations or deliveries occur.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Junub Cattle Dealership · Juba, South Sudan
+        </p>
+
+        <p>
+            Administration Portal · ECON 3270 Final Project
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
