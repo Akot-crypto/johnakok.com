@@ -1,0 +1,818 @@
+
+/* ==========================================
+   JUNUB CATTLE DEALERSHIP
+   Cloud Economics Dashboard
+   ========================================== */
+
+:root {
+    --green: #14392d;
+    --green-light: #267654;
+    --green-dark: #0d2b21;
+    --gold: #d5a34b;
+    --gold-dark: #996515;
+    --cream: #f4f0e5;
+    --white: #ffffff;
+    --text: #17362d;
+    --muted: #61736d;
+    --border: #ddd6c6;
+    --red: #c62828;
+    --blue: #2459df;
+    --shadow: 0 8px 28px rgba(20, 57, 45, 0.06);
+}
+
+/* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--green-dark);
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.25;
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+p {
+    margin-bottom: 18px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Navigation header */
+
+.site-header {
+    background: var(--green);
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* Main content */
+
+.container {
+    max-width: 1320px;
+    margin: auto;
+    padding: 45px 30px 80px;
+}
+
+.hero {
+    padding: 35px 0 45px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.hero-description {
+    max-width: 950px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.demo-label {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: #eee5cf;
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Dashboard sections */
+
+.dashboard-section {
+    margin-top: 55px;
+}
+
+.dashboard-section > p:not(.eyebrow) {
+    color: var(--muted);
+    max-width: 950px;
+}
+
+/* Financial metric cards */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 165px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(20, 57, 45, 0.10);
+}
+
+.metric-card p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.metric-card h3 {
+    color: var(--green);
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 750;
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+.metric-card small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.metric-card.featured {
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-top: 4px solid var(--gold);
+}
+
+.metric-card.featured p,
+.metric-card.featured h3 {
+    color: var(--white);
+}
+
+.metric-card.featured small {
+    color: #e7d5b1;
+}
+
+/* Comparison panels */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.panel h3 {
+    color: var(--green-dark);
+    margin-bottom: 15px;
+}
+
+.panel > p {
+    color: var(--muted);
+}
+
+.dashboard-section > .panel {
+    margin-top: 24px;
+}
+
+/* Interactive input fields */
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #c9d1cb;
+    border-radius: 7px;
+    background: #fcfcfa;
+    color: var(--green-dark);
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(38, 118, 84, 0.12);
+}
+
+.input-group input:invalid {
+    border-color: var(--red);
+}
+
+/* Buttons */
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+button {
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    padding: 14px 22px;
+    background: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--green-light);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--green);
+}
+
+.secondary-button:hover {
+    background: #e8f0e9;
+    color: var(--green);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Calculation status */
+
+#calculationStatus {
+    color: var(--green-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#calculationStatus:not(:empty) {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green-light);
+    padding: 15px 20px;
+    border-radius: 7px;
+}
+
+#calculationStatus.error {
+    color: var(--red);
+    border-left-color: var(--red);
+}
+
+/* Financial tables */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background: var(--green);
+    color: var(--white);
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7f5ee;
+}
+
+tbody tr:hover {
+    background: #e8f0e9;
+}
+
+/* Total cost of ownership charts */
+
+.chart-panel {
+    margin-top: 30px;
+}
+
+#tcoChart {
+    margin-top: 30px;
+    min-height: 100px;
+}
+
+.chart-year {
+    margin-bottom: 30px;
+}
+
+.chart-year-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.chart-row {
+    margin-bottom: 15px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.bar-track {
+    width: 100%;
+    height: 30px;
+    background: #eae7df;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 100%;
+    border-radius: 7px;
+    transition: width 0.5s ease;
+}
+
+.traditional-bar {
+    background: linear-gradient(
+        90deg,
+        #996515,
+        #d5a34b
+    );
+}
+
+.cloud-bar {
+    background: linear-gradient(
+        90deg,
+        #14392d,
+        #267654
+    );
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.legend-traditional {
+    background: var(--gold);
+}
+
+.legend-cloud {
+    background: var(--green);
+}
+
+/* Break-even analysis */
+
+.large-result {
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: bold;
+    color: var(--green-light);
+    margin: 20px 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* Economic formulas */
+
+.formula {
+    background: #f7f5ee;
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.formula + h3 {
+    margin-top: 35px;
+}
+
+.panel ul {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.panel li {
+    margin-bottom: 12px;
+}
+
+/* Financial result colors */
+
+.positive {
+    color: #087c3e !important;
+}
+
+.negative {
+    color: var(--red) !important;
+}
+
+.neutral {
+    color: var(--muted) !important;
+}
+
+.featured .positive {
+    color: #b5efc8 !important;
+}
+
+.featured .negative {
+    color: #ffc5c5 !important;
+}
+
+/* Academic disclaimer */
+
+.disclaimer {
+    margin-top: 55px;
+    padding: 25px 30px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+    border-radius: 8px;
+    background: #eee8d9;
+}
+
+.disclaimer strong {
+    color: var(--gold-dark);
+}
+
+.disclaimer p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--green);
+    color: var(--white);
+    padding: 35px 25px;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer p:first-child {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+footer p:nth-child(2) {
+    color: #cbd9d1;
+    font-size: 13px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1050px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nav-container {
+        padding: 20px 25px;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .container {
+        padding: 35px 25px 60px;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 25px 16px 45px;
+    }
+
+    .hero {
+        padding: 20px 0 30px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .dashboard-section {
+        margin-top: 35px;
+    }
+
+    .comparison-grid,
+    .three-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics-grid {
+        gap: 12px;
+    }
+
+    .metric-card {
+        padding: 18px;
+        min-height: 150px;
+    }
+
+    .metric-card h3 {
+        font-size: 25px;
+    }
+
+    .metric-card p {
+        font-size: 13px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .formula {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+        min-height: 135px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Printable economic report */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .site-header,
+    .button-group,
+    footer {
+        display: none;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .metric-card,
+    .panel {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .metric-card.featured {
+        background: white;
+        color: black;
+    }
+
+    .metric-card.featured p,
+    .metric-card.featured h3,
+    .metric-card.featured small {
+        color: black !important;
+    }
+
+    .dashboard-section {
+        margin-top: 25px;
+    }
+}
