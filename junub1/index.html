@@ -1,641 +1,514 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-
-    <title>Junub Cattle Dealership</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173d2b">
+    <title>Junub Cattle Dealership | South Sudan</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Firebase integration -->
     <script type="module" src="firebase.js"></script>
-
-    <!-- Main application -->
     <script defer src="app.js"></script>
-
-    <!-- Customer dashboard styling -->
-    <style>
-        .dashboard-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin: 24px 0;
-        }
-
-        .dashboard-stat {
-            background: white;
-            border: 1px solid #ddd8c8;
-            border-radius: 12px;
-            padding: 24px;
-        }
-
-        .dashboard-stat span {
-            display: block;
-            font-size: 14px;
-            color: #52635b;
-        }
-
-        .dashboard-stat strong {
-            display: block;
-            font-size: 36px;
-            color: #153b2c;
-            margin-top: 10px;
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .inquiry-card {
-            background: white;
-            border: 1px solid #ddd8c8;
-            border-radius: 12px;
-            padding: 24px;
-            margin-top: 16px;
-        }
-
-        .inquiry-card pre {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            font-family: inherit;
-            line-height: 1.7;
-        }
-
-        .inquiry-meta {
-            color: #52635b;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .status-pending {
-            background: #fff1cc;
-            color: #946200;
-        }
-
-        .status-approved {
-            background: #dcefe1;
-            color: #176332;
-        }
-
-        .status-rejected {
-            background: #fce1e1;
-            color: #a52222;
-        }
-
-        .status-completed {
-            background: #dce9f9;
-            color: #24528a;
-        }
-
-        .dashboard-message {
-            padding: 20px;
-            background: white;
-            border: 1px solid #ddd8c8;
-            border-radius: 10px;
-        }
-
-        @media (max-width: 800px) {
-            .dashboard-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 400px) {
-            .dashboard-stats {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-
 </head>
 
 <body>
 
-    <!-- WEBSITE HEADER -->
-    <header>
+<header>
+    <a class="brand" href="#home">
+        <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="37" fill="none"
+                    stroke="#d4ad65" stroke-width="1.5"/>
+            <path d="M29 32C12 30 7 16 14 8C13 22 25 24 32 25
+                     M51 32C68 30 73 16 66 8C67 22 55 24 48 25"
+                  fill="#e6c587"/>
+            <path d="M28 29L16 35L28 40L32 56L40 65L48 56
+                     L52 40L64 35L52 29L40 25Z"
+                  fill="#d4ad65"/>
+            <path d="M34 49L40 57L46 49L40 43Z"
+                  fill="#173d2b"/>
+            <circle cx="33" cy="39" r="2" fill="#173d2b"/>
+            <circle cx="47" cy="39" r="2" fill="#173d2b"/>
+        </svg>
 
-        <a class="brand" href="#home">
-            ♧ JUNUB CATTLE
+        <span class="brand-word">
+            JUNUB CATTLE
             <small>DEALERSHIP · SOUTH SUDAN</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="#market">Marketplace</a>
+        <a href="#herd">Herd builder</a>
+        <a href="#beef">Wholesale</a>
+        <a href="#dashboard">My Inquiries</a>
+        <a href="#cloud">Cloud lab</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="herd-link" href="#herd">
+            Herd <span id="herdCount">0</span>
         </a>
-
-        <nav>
-            <a href="#market">Marketplace</a>
-            <a href="#herd">Herd builder</a>
-            <a href="#beef">Wholesale</a>
-            <a href="#dashboard">My Inquiries</a>
-            <a href="#cloud">Cloud lab</a>
-        </nav>
-
         <button id="currency">USD / SSP</button>
+    </div>
+</header>
 
-    </header>
+<main>
 
-    <main>
+    <!-- HOMEPAGE -->
 
-        <!-- HOME SECTION -->
-        <section id="home" class="hero">
+    <section id="home" class="hero">
+        <div>
+            <span class="eyebrow">JUBA · SOUTH SUDAN</span>
 
-            <div>
-
-                <span class="eyebrow">
-                    JUBA · SOUTH SUDAN
-                </span>
-
-                <h1>
-                    Livestock.<br>
-                    Markets. Heritage.
-                </h1>
-
-                <p>
-                    Connecting cattle-producing communities with
-                    families and businesses across South Sudan.
-                </p>
-
-                <a class="btn" href="#market">
-                    Explore cattle →
-                </a>
-
-                <a class="btn secondary" href="#beef">
-                    Wholesale supply
-                </a>
-
-            </div>
-
-        </section>
-
-        <aside>
-            Academic prototype · Illustrative animals and prices ·
-            No live sales or payments
-        </aside>
-
-        <!-- BUSINESS SECTORS -->
-        <section>
-
-            <span class="eyebrow">OUR BUSINESS</span>
-
-            <h2>Two markets. One trusted connection.</h2>
-
-            <div class="grid two">
-
-                <article>
-
-                    <img src="assets/cattle-17.webp"
-                         alt="Long-horned cattle">
-
-                    <h3>Beef sector</h3>
-
-                    <p>
-                        Planned wholesale supply for Juba butcher retailers.
-                    </p>
-
-                    <a href="#beef">
-                        Configure weekly supply →
-                    </a>
-
-                </article>
-
-                <article>
-
-                    <img src="assets/cattle-09.webp"
-                         alt="Patterned cattle in a herd">
-
-                    <h3>Rearing &amp; cultural sector</h3>
-
-                    <p>
-                        Find cattle for rearing, breeding and marriage bridewealth.
-                    </p>
-
-                    <a href="#herd">
-                        Build a herd →
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- CATTLE MARKETPLACE -->
-        <section id="market">
-
-            <span class="eyebrow">CATALOGUE</span>
-
-            <h2>Explore our cattle</h2>
+            <h1>
+                Livestock.<br>
+                Markets.<br>
+                <em>Heritage.</em>
+            </h1>
 
             <p>
-                Coat names and prices are provisional examples,
-                not verified listings.
+                Connecting cattle-producing communities with
+                families and businesses across South Sudan.
             </p>
 
-            <div class="controls">
+            <a class="btn" href="#market">Explore cattle →</a>
+            <a class="btn secondary" href="#beef">Wholesale supply</a>
+        </div>
+    </section>
 
-                <label>
-                    Coat pattern
+    <div class="feature-strip">
+        <span>01 · Regional cattle catalogue</span>
+        <span>02 · Flexible herd planning</span>
+        <span>03 · Wholesale quotations</span>
+        <span>04 · Inquiry tracking</span>
+    </div>
 
-                    <select id="coat">
-                        <option value="">All patterns</option>
-                    </select>
+    <!-- BUSINESS SECTORS -->
 
-                </label>
+    <section id="business">
+        <span class="eyebrow">OUR BUSINESS</span>
 
-                <label>
-                    Region
+        <h2>Two markets. One trusted connection.</h2>
 
-                    <select id="region">
-                        <option value="">All regions</option>
-                        <option>Bahr el Ghazal</option>
-                        <option>Upper Nile</option>
-                        <option>Equatoria</option>
-                    </select>
-
-                </label>
-
-                <label>
-                    Maximum price (USD)
-
-                    <input id="budget"
-                           type="number"
-                           min="0"
-                           value="1500">
-
-                </label>
-
-            </div>
-
-            <p id="count" aria-live="polite"></p>
-
-            <div id="catalogue" class="grid"></div>
-
-        </section>
-
-        <!-- HERD BUILDER -->
-        <section id="herd">
-
-            <span class="eyebrow">REARING SECTOR</span>
-
-            <h2>Build your herd</h2>
-
-            <div class="grid two">
-
-                <article>
-
-                    <div id="cart"></div>
-
-                    <label>
-                        Standard cows ($520 each)
-
-                        <input id="cows"
-                               type="number"
-                               min="0"
-                               max="1000"
-                               value="0">
-
-                    </label>
-
-                    <label>
-                        Delivery destination
-
-                        <input id="destination" value="Juba">
-
-                    </label>
-
-                </article>
-
-                <article>
-
-                    <h3>Herd summary</h3>
-
-                    <div id="herdTotal"
-                         class="metric"
-                         aria-live="polite"></div>
-
-                    <p>
-                        Delivery excluded.
-                        Subject to availability and inspection.
-                    </p>
-
-                    <button id="herdOrder">
-                        Prepare herd inquiry
-                    </button>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- WHOLESALE MARKET -->
-        <section id="beef">
-
-            <span class="eyebrow">B2B SUPPLY</span>
-
-            <h2>Weekly butcher orders</h2>
-
-            <div class="grid two">
-
-                <article>
-
-                    <label>
-                        Juba market
-
-                        <select id="marketName">
-                            <option>Konyo-Konyo</option>
-                            <option>Custom</option>
-                            <option>Jebel</option>
-                            <option>Suk Libya</option>
-                            <option>Gudele</option>
-                        </select>
-
-                    </label>
-
-                    <label>
-                        Head per week
-
-                        <input id="weekly"
-                               type="number"
-                               min="1"
-                               max="1000"
-                               value="20">
-
-                    </label>
-
-                    <p>
-                        Illustrative discount:
-                        5% at 20 head, 10% at 50 head.
-                    </p>
-
-                </article>
-
-                <article>
-
-                    <div id="beefTotal" class="metric"></div>
-
-                    <button id="beefOrder">
-                        Prepare wholesale inquiry
-                    </button>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- CUSTOMER INQUIRY -->
-        <section id="order" hidden>
-
-            <h2>Review your inquiry</h2>
-
+        <div class="grid two">
             <article>
+                <img src="assets/cattle-17.webp"
+                     alt="Long-horned cattle" loading="lazy">
 
-                <pre id="orderText"></pre>
-
-                <button id="download">
-                    Download inquiry
-                </button>
+                <span class="eyebrow">COMMERCIAL LIVESTOCK</span>
+                <h3>Beef sector</h3>
 
                 <p>
-                    Academic demonstration only.
-                    Inquiries may be saved to Cloud Firestore.
-                    No real purchases or payments occur.
+                    Planned wholesale cattle supply for butcher
+                    retailers and businesses across Juba.
                 </p>
 
+                <a class="text-link" href="#beef">
+                    Configure weekly supply →
+                </a>
             </article>
 
-        </section>
+            <article>
+                <img src="assets/cattle-09.webp"
+                     alt="Patterned cattle in a herd" loading="lazy">
 
-        <!-- NEW CUSTOMER DASHBOARD -->
-        <section id="dashboard">
+                <span class="eyebrow">CULTURE &amp; HERITAGE</span>
+                <h3>Rearing &amp; cultural sector</h3>
 
-            <span class="eyebrow">
-                CUSTOMER PORTAL · CLOUD SERVICES
-            </span>
+                <p>
+                    Explore cattle for rearing, breeding,
+                    traditional marriage bridewealth and heritage.
+                </p>
 
-            <div class="dashboard-header">
+                <a class="text-link" href="#herd">
+                    Build your herd →
+                </a>
+            </article>
+        </div>
+    </section>
 
-                <h2>My customer dashboard</h2>
+    <!-- MARKETPLACE -->
 
-                <button id="refreshOrders" type="button">
-                    Refresh inquiries
+    <section id="market">
+        <span class="eyebrow">THE MARKETPLACE</span>
+        <h2>Explore our cattle</h2>
+
+        <p>
+            Discover cattle by coat pattern, region and budget.
+            Listings and prices are illustrative.
+        </p>
+
+        <div class="controls">
+            <label>
+                Coat pattern
+                <select id="coat">
+                    <option value="">All patterns</option>
+                </select>
+            </label>
+
+            <label>
+                Region
+                <select id="region">
+                    <option value="">All regions</option>
+                    <option>Bahr el Ghazal</option>
+                    <option>Upper Nile</option>
+                    <option>Equatoria</option>
+                </select>
+            </label>
+
+            <label>
+                Maximum price (USD)
+                <input id="budget" type="number"
+                       min="0" value="1500">
+            </label>
+        </div>
+
+        <p id="count" aria-live="polite"></p>
+
+        <div id="catalogue" class="grid"></div>
+    </section>
+
+    <!-- HERD BUILDER -->
+
+    <section id="herd">
+        <span class="eyebrow">REARING &amp; HERITAGE</span>
+        <h2>Build your herd</h2>
+
+        <p>
+            Select your preferred cattle and customize
+            your herd according to your needs.
+        </p>
+
+        <div class="grid two">
+            <article>
+                <h3>Your selected cattle</h3>
+
+                <div id="cart"></div>
+
+                <label>
+                    Standard cows ($520 each)
+                    <input id="cows" type="number"
+                           min="0" max="1000" value="0">
+                </label>
+
+                <label>
+                    Delivery destination
+                    <input id="destination" value="Juba">
+                </label>
+            </article>
+
+            <article class="summary-card">
+                <span class="eyebrow">YOUR ESTIMATE</span>
+                <h3>Herd summary</h3>
+
+                <div id="herdTotal" class="metric"
+                     aria-live="polite"></div>
+
+                <p>
+                    Delivery excluded. Subject to availability
+                    and inspection.
+                </p>
+
+                <button id="herdOrder">
+                    Prepare herd inquiry →
                 </button>
+            </article>
+        </div>
+    </section>
 
+    <!-- WHOLESALE -->
+
+    <section id="beef">
+        <span class="eyebrow">BUSINESS TO BUSINESS</span>
+        <h2>Weekly butcher orders</h2>
+
+        <p>
+            Configure a weekly cattle supply plan
+            for your business.
+        </p>
+
+        <div class="grid two">
+            <article>
+                <label>
+                    Juba market
+                    <select id="marketName">
+                        <option>Konyo-Konyo</option>
+                        <option>Custom</option>
+                        <option>Jebel</option>
+                        <option>Suk Libya</option>
+                        <option>Gudele</option>
+                    </select>
+                </label>
+
+                <label>
+                    Head per week
+                    <input id="weekly" type="number"
+                           min="1" max="1000" value="20">
+                </label>
+
+                <div class="discount-note">
+                    Volume discounts:<br>
+                    20–49 head: 5% discount<br>
+                    50+ head: 10% discount
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <span class="eyebrow">WHOLESALE ESTIMATE</span>
+                <h3>Your supply quotation</h3>
+
+                <div id="beefTotal" class="metric"
+                     aria-live="polite"></div>
+
+                <button id="beefOrder">
+                    Prepare wholesale inquiry →
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <!-- INQUIRY REVIEW -->
+
+    <section id="order" hidden>
+        <span class="eyebrow">REVIEW &amp; SUBMIT</span>
+        <h2>Review your inquiry</h2>
+
+        <article>
+            <pre id="orderText"></pre>
+
+            <button id="download">Download inquiry</button>
+
+            <p class="muted">
+                Demonstration inquiry. No real purchase
+                or payment is created.
+            </p>
+        </article>
+    </section>
+
+    <!-- CUSTOMER DASHBOARD -->
+
+    <section id="dashboard">
+        <span class="eyebrow">CUSTOMER PORTAL</span>
+
+        <div class="dashboard-header">
+            <h2>My inquiries</h2>
+
+            <button id="refreshOrders" type="button">
+                Refresh inquiries
+            </button>
+        </div>
+
+        <p>
+            Manage your inquiries, track their progress
+            and retrieve your reference numbers.
+        </p>
+
+        <p class="muted">
+            Your inquiry history is linked to this browser.
+        </p>
+
+        <div class="dashboard-stats">
+            <div class="dashboard-stat">
+                <span>Total inquiries</span>
+                <strong id="totalOrders">—</strong>
             </div>
 
-            <p>
-                View your submitted herd and wholesale inquiries,
-                monitor their status, and retrieve your reference numbers.
-            </p>
-
-            <p>
-                Your inquiry history is associated with your current
-                browser identity.
-            </p>
-
-            <!-- DASHBOARD STATISTICS -->
-            <div class="dashboard-stats">
-
-                <div class="dashboard-stat">
-
-                    <span>Total inquiries</span>
-
-                    <strong id="totalOrders">—</strong>
-
-                </div>
-
-                <div class="dashboard-stat">
-
-                    <span>Herd inquiries</span>
-
-                    <strong id="totalHerd">—</strong>
-
-                </div>
-
-                <div class="dashboard-stat">
-
-                    <span>Wholesale inquiries</span>
-
-                    <strong id="totalWholesale">—</strong>
-
-                </div>
-
-                <div class="dashboard-stat">
-
-                    <span>Pending inquiries</span>
-
-                    <strong id="totalPending">—</strong>
-
-                </div>
-
+            <div class="dashboard-stat">
+                <span>Herd inquiries</span>
+                <strong id="totalHerd">—</strong>
             </div>
 
-            <!-- CONNECTION STATUS -->
-            <p id="dashboardStatus"
-               class="dashboard-message"
-               role="status"
-               aria-live="polite">
-
-                Customer inquiry history has not been loaded yet.
-
-            </p>
-
-            <!-- INQUIRY HISTORY -->
-            <h3>Your inquiry history</h3>
-
-            <div id="customerOrders" aria-live="polite"></div>
-
-            <p>
-                All inquiries are academic demonstration records.
-                No financial obligations or actual purchases are created.
-            </p>
-
-        </section>
-
-        <!-- CLOUD COMPUTING LAB -->
-        <section id="cloud">
-
-            <span class="eyebrow">
-                ECON 3270 · CLOUD COMPUTING LAB
-            </span>
-
-            <h2>Explore the technology economics</h2>
-
-            <div class="grid two">
-
-                <article>
-
-                    <label>
-                        Infrastructure
-
-                        <select id="host">
-                            <option value="71">AWS — $71</option>
-                            <option value="80">Azure — $80</option>
-                            <option value="75">Google Cloud — $75</option>
-                            <option value="0">Free prototype — $0</option>
-                        </select>
-
-                    </label>
-
-                    <label>
-                        Messaging
-
-                        <select id="message">
-                            <option value="15">WhatsApp — $15</option>
-                            <option value="114">Twilio — $114</option>
-                            <option value="0">Manual — $0</option>
-                        </select>
-
-                    </label>
-
-                    <div id="extras"></div>
-
-                    <label>
-                        Monthly cattle delivered
-
-                        <input id="volume"
-                               type="number"
-                               min="1"
-                               value="164">
-
-                    </label>
-
-                </article>
-
-                <article>
-
-                    <h3>Monthly technology cost</h3>
-
-                    <div id="cloudTotal" class="metric"></div>
-
-                    <p>
-                        Scenario estimates, not live provider quotes.
-                        Connectivity included; payment fees excluded.
-                    </p>
-
-                    <h3>Implemented cloud infrastructure</h3>
-
-                    <div class="flow">
-                        GitHub Pages →
-                        Firebase Authentication →
-                        Google Cloud Firestore
-                    </div>
-
-                    <p>
-                        Firebase Authentication establishes a customer
-                        identity. Cloud Firestore stores demonstration
-                        herd and wholesale inquiries.
-                    </p>
-
-                    <h3>Database infrastructure</h3>
-
-                    <p>
-                        Database: Google Cloud Firestore
-                    </p>
-
-                    <p>
-                        Cloud region: Johannesburg, South Africa
-                        (africa-south1)
-                    </p>
-
-                    <p>
-                        Authentication: Firebase Anonymous Authentication
-                    </p>
-
-                    <p>
-                        Hosting: GitHub Pages
-                    </p>
-
-                    <h3>Proposed future integrations</h3>
-
-                    <p>
-                        Amazon S3 would supply photographs;
-                        mapping services would support logistics;
-                        WhatsApp would support customer communication;
-                        and QuickBooks would support accounting.
-                    </p>
-
-                    <p>
-                        These additional integrations are not active yet.
-                    </p>
-
-                </article>
-
+            <div class="dashboard-stat">
+                <span>Wholesale inquiries</span>
+                <strong id="totalWholesale">—</strong>
             </div>
 
-        </section>
+            <div class="dashboard-stat">
+                <span>Pending inquiries</span>
+                <strong id="totalPending">—</strong>
+            </div>
+        </div>
 
-    </main>
+        <p id="dashboardStatus"
+           class="dashboard-message"
+           role="status" aria-live="polite">
+            Connecting to cloud services...
+        </p>
 
-    <!-- WEBSITE FOOTER -->
-    <footer>
+        <h3>Your inquiry history</h3>
 
-        Junub Cattle Dealership · Juba, South Sudan
+        <div id="customerOrders" aria-live="polite"></div>
+    </section>
 
-        <br>
+    <!-- CLOUD COMPUTING LAB -->
 
-        ECON 3270 academic prototype.
+    <section id="cloud">
+        <span class="eyebrow">
+            ECON 3270 · CLOUD COMPUTING LAB
+        </span>
 
-        <br>
+        <h2>Explore the technology economics</h2>
 
-        Images supplied for demonstration;
-        publication permissions must be confirmed.
+        <p>
+            Compare cloud service configurations and
+            evaluate technology costs as the business scales.
+        </p>
 
-    </footer>
+        <div class="grid two">
+            <article>
+                <h3>Configure your cloud services</h3>
+
+                <label>
+                    Infrastructure
+                    <select id="host">
+                        <option value="71">AWS — $71</option>
+                        <option value="80">Azure — $80</option>
+                        <option value="75">Google Cloud — $75</option>
+                        <option value="0">Free prototype — $0</option>
+                    </select>
+                </label>
+
+                <label>
+                    Messaging
+                    <select id="message">
+                        <option value="15">WhatsApp — $15</option>
+                        <option value="114">Twilio — $114</option>
+                        <option value="0">Manual — $0</option>
+                    </select>
+                </label>
+
+                <h3>Additional services</h3>
+                <div id="extras"></div>
+
+                <label>
+                    Monthly cattle delivered
+                    <input id="volume" type="number"
+                           min="1" value="164">
+                </label>
+            </article>
+
+            <article class="summary-card">
+                <span class="eyebrow">COST ANALYSIS</span>
+                <h3>Monthly technology cost</h3>
+
+                <div id="cloudTotal" class="metric"
+                     aria-live="polite"></div>
+
+                <p>
+                    Scenario estimates, not live provider quotes.
+                    Payment fees excluded.
+                </p>
+
+                <h3>Implemented cloud infrastructure</h3>
+
+                <div class="flow">
+                    <span>GitHub Pages · Website hosting</span>
+                    <b>↓</b>
+                    <span>Firebase Authentication · Identity</span>
+                    <b>↓</b>
+                    <span>Google Cloud Firestore · Database</span>
+                    <b>↓</b>
+                    <span>Customer &amp; administrator portals</span>
+                </div>
+
+                <h3>Database infrastructure</h3>
+
+                <p>
+                    <strong>Database:</strong>
+                    Google Cloud Firestore
+                </p>
+
+                <p>
+                    <strong>Region:</strong>
+                    Johannesburg, South Africa (africa-south1)
+                </p>
+
+                <p>
+                    <strong>Authentication:</strong>
+                    Firebase Anonymous Authentication
+                </p>
+
+                <p>
+                    <strong>Hosting:</strong> GitHub Pages
+                </p>
+            </article>
+        </div>
+
+        <h3 class="integration-heading">
+            Proposed future integrations
+        </h3>
+
+        <div class="grid">
+            <article>
+                <span class="eyebrow">OBJECT STORAGE</span>
+                <h3>Amazon S3</h3>
+                <p>Cattle photography and business documents.</p>
+                <span class="planned">Planned integration</span>
+            </article>
+
+            <article>
+                <span class="eyebrow">LOGISTICS</span>
+                <h3>Mapping services</h3>
+                <p>Delivery routes and transportation planning.</p>
+                <span class="planned">Planned integration</span>
+            </article>
+
+            <article>
+                <span class="eyebrow">COMMUNICATION</span>
+                <h3>WhatsApp</h3>
+                <p>Customer communication and inquiry updates.</p>
+                <span class="planned">Planned integration</span>
+            </article>
+
+            <article>
+                <span class="eyebrow">ACCOUNTING</span>
+                <h3>QuickBooks</h3>
+                <p>Financial records and business accounting.</p>
+                <span class="planned">Planned integration</span>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3 class="footer-brand">JUNUB CATTLE</h3>
+            <span class="eyebrow">DEALERSHIP · SOUTH SUDAN</span>
+
+            <p>
+                Livestock. Markets. Heritage.
+            </p>
+
+            <p>
+                Connecting communities and creating
+                opportunities through livestock commerce.
+            </p>
+        </div>
+
+        <div>
+            <strong>Explore JCD</strong>
+            <a href="#market">Marketplace</a>
+            <a href="#herd">Herd builder</a>
+            <a href="#beef">Wholesale supply</a>
+        </div>
+
+        <div>
+            <strong>Customer resources</strong>
+            <a href="#dashboard">My inquiries</a>
+            <a href="#cloud">Cloud computing lab</a>
+            <span>Juba, South Sudan</span>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 Junub Cattle Dealership</span>
+        <span>ECON 3270 · Demonstration platform</span>
+    </div>
+</footer>
 
 </body>
-
 </html>
