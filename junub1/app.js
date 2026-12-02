@@ -1,8 +1,7 @@
+
 // ======================================================
 // JUNUB CATTLE DEALERSHIP
 // ECON 3270 FINAL PROJECT
-// Marketplace, Herd Builder, Wholesale,
-// Firebase Integration and Customer Dashboard
 // ======================================================
 
 const $ = id => document.getElementById(id);
@@ -22,7 +21,10 @@ const cattle = [
     ['Speckled bull', 'Bahr el Ghazal', 1150, 11]
 ];
 
-// Application state
+// ======================================================
+// APPLICATION STATE
+// ======================================================
+
 let cart = new Set();
 let ssp = false;
 let order = '';
@@ -31,22 +33,30 @@ let submitting = false;
 let loadingOrders = false;
 let dashboardNeedsRefresh = false;
 
-// Number formatting
+const exchangeRate = 4577;
+
+// ======================================================
+// NUMBER AND CURRENCY FORMATTING
+// ======================================================
+
 const num = (id, min = 0) =>
     Math.max(min, Number($(id).value) || 0);
 
 const qty = (id, min = 0) =>
     Math.floor(num(id, min));
 
-// Illustrative currency conversion
 const money = n =>
     ssp
-        ? Math.round(n * 4577).toLocaleString('en-US') + ' SSP'
+        ? Math.round(n * exchangeRate)
+            .toLocaleString('en-US') + ' SSP'
         : '$' + n.toLocaleString('en-US', {
             maximumFractionDigits: 2
         });
 
-// Additional technology expenses
+// ======================================================
+// CLOUD SERVICE COSTS
+// ======================================================
+
 const extra = [
     ['Truck tracking', 15],
     ['Google Workspace', 42],
@@ -56,13 +66,15 @@ const extra = [
 ];
 
 // Populate cattle filter
+
 cattle.forEach(c => {
-    let option = document.createElement('option');
+    const option = document.createElement('option');
     option.textContent = c[0];
     $('coat').append(option);
 });
 
-// Populate technology expenses
+// Populate cloud service options
+
 $('extras').innerHTML = extra.map(([name, value], i) =>
     `<label>
         <input type="checkbox" id="extra${i}" checked>
@@ -78,12 +90,11 @@ const submitButton = document.createElement('button');
 
 submitButton.id = 'submitCloud';
 submitButton.type = 'button';
-submitButton.textContent = 'Submit inquiry to cloud';
+submitButton.textContent = 'Submit inquiry';
 submitButton.style.margin = '10px';
 
 $('download').after(submitButton);
 
-// Cloud submission status
 const cloudStatus = document.createElement('p');
 
 cloudStatus.id = 'cloudStatus';
@@ -93,25 +104,13 @@ cloudStatus.style.whiteSpace = 'pre-line';
 
 submitButton.after(cloudStatus);
 
-// Update academic demonstration notice
-const orderNote = $('order').querySelector(
-    'article > p:not(#cloudStatus)'
-);
-
-if (orderNote) {
-    orderNote.textContent =
-        'Academic demonstration only. Inquiries may be saved ' +
-        'to Cloud Firestore. No real purchases or payments occur.';
-}
-
 // ======================================================
-// RENDER MARKETPLACE AND CALCULATORS
+// MARKETPLACE
 // ======================================================
 
-function render() {
+function renderMarketplace() {
 
-    // Filter cattle
-    let matches = cattle
+    const matches = cattle
         .map((c, i) => [c, i])
         .filter(([c]) =>
             (!$('coat').value || c[0] === $('coat').value) &&
@@ -120,75 +119,155 @@ function render() {
         );
 
     $('count').textContent =
-        matches.length + ' matching cattle';
+        matches.length +
+        (matches.length === 1
+            ? ' matching animal'
+            : ' matching cattle');
 
-    // Display cattle catalogue
+    if (matches.length === 0) {
+
+        $('catalogue').innerHTML = `
+            <article>
+                <h3>No matching cattle</h3>
+                <p>
+                    Try adjusting your region,
+                    coat pattern or budget.
+                </p>
+                <button id="resetFilters">
+                    Reset filters
+                </button>
+            </article>
+        `;
+
+        $('resetFilters').onclick = () => {
+            $('coat').value = '';
+            $('region').value = '';
+            $('budget').value = 1500;
+            render();
+        };
+
+        return;
+    }
+
     $('catalogue').innerHTML = matches.map(([c, i]) => `
-        <article>
+        <article class="${cart.has(i) ? 'selected' : ''}">
 
             <img
                 loading="lazy"
-                src="assets/cattle-${String(c[3]).padStart(2, '0')}.webp"
+                src="assets/cattle-${String(c[3])
+                    .padStart(2, '0')}.webp"
                 alt="Illustrative ${c[0]} cattle"
             >
 
+            <span class="region-tag">${c[1]}</span>
+
             <h3>${c[0]}</h3>
 
-            <p>${c[1]} · Sample listing</p>
+            <p>Rearing & cultural livestock</p>
 
-            <h3>${money(c[2])}</h3>
+            <div class="price">${money(c[2])}</div>
 
-            <button data-id="${i}">
-                ${cart.has(i) ? 'Remove from herd' : 'Add to herd'}
+            <button data-id="${i}"
+                    aria-pressed="${cart.has(i)}">
+                ${cart.has(i)
+                    ? '✓ Added · Remove'
+                    : '+ Add to herd'}
             </button>
 
         </article>
     `).join('');
+}
 
-    // Display selected cattle
+// ======================================================
+// HERD BUILDER
+// ======================================================
+
+function renderHerd() {
+
     $('cart').innerHTML = [...cart].map(i => `
-        <p>
-            ${cattle[i][0]} — ${money(cattle[i][2])}
-            <button data-id="${i}">Remove</button>
-        </p>
-    `).join('') ||
-        '<p>Select individual cattle from the marketplace.</p>';
+        <div class="cart-item">
+            <div>
+                <strong>${cattle[i][0]}</strong><br>
+                ${money(cattle[i][2])}
+            </div>
 
-    // Calculate herd total
-    let total = [...cart].reduce(
+            <button data-id="${i}">
+                Remove
+            </button>
+        </div>
+    `).join('') ||
+        '<p>Your herd is empty. Explore the marketplace to get started.</p>';
+
+    const standardCows = qty('cows');
+
+    const total = [...cart].reduce(
         (sum, i) => sum + cattle[i][2], 0
-    ) + qty('cows') * 520;
+    ) + standardCows * 520;
+
+    const totalHead = cart.size + standardCows;
 
     $('herdTotal').textContent =
-        `${cart.size + qty('cows')} head\n${money(total)}`;
+        `${totalHead} head\n${money(total)}`;
 
-    // Calculate wholesale discounts
-    let weekly = qty('weekly', 1);
+    $('herdCount').textContent = totalHead;
+}
 
-    let discount =
+// ======================================================
+// WHOLESALE CALCULATOR
+// ======================================================
+
+function renderWholesale() {
+
+    const weekly = qty('weekly', 1);
+
+    const discount =
         weekly >= 50 ? 0.10 :
         weekly >= 20 ? 0.05 : 0;
 
-    let price = 600 * (1 - discount);
+    const price = 600 * (1 - discount);
 
     $('beefTotal').textContent =
         `${discount * 100}% discount\n` +
         `${money(price * weekly)} weekly\n` +
         `${money(price * weekly * 4)} per four weeks`;
+}
 
-    // Calculate cloud infrastructure costs
-    let bill =
+// ======================================================
+// CLOUD COST CALCULATOR
+// ======================================================
+
+function renderCloudCosts() {
+
+    const bill =
         num('host') +
         num('message') +
         extra.reduce(
             (sum, item, i) =>
-                sum + ($('extra' + i).checked ? item[1] : 0),
+                sum + ($('extra' + i).checked
+                    ? item[1] : 0),
             0
         );
 
+    const volume = qty('volume', 1);
+
     $('cloudTotal').textContent =
         `${money(bill)} / month\n` +
-        `${money(bill / qty('volume', 1))} per head`;
+        `${money(bill / volume)} per head`;
+}
+
+// ======================================================
+// RENDER APPLICATION
+// ======================================================
+
+function render() {
+
+    renderMarketplace();
+    renderHerd();
+    renderWholesale();
+    renderCloudCosts();
+
+    $('currency').textContent =
+        ssp ? 'SSP · Switch to USD' : 'USD · Switch to SSP';
 }
 
 // ======================================================
@@ -197,37 +276,63 @@ function render() {
 
 document.addEventListener('click', event => {
 
-    let button = event.target.closest('[data-id]');
+    const button = event.target.closest('[data-id]');
 
-    if (button) {
-
-        let i = Number(button.dataset.id);
-
-        if (!Number.isInteger(i) || i < 0 || i >= cattle.length) {
-            return;
-        }
-
-        if (cart.has(i)) {
-            cart.delete(i);
-        } else {
-            cart.add(i);
-        }
-
-        render();
+    if (!button) {
+        return;
     }
+
+    const i = Number(button.dataset.id);
+
+    if (!Number.isInteger(i) ||
+        i < 0 ||
+        i >= cattle.length) {
+        return;
+    }
+
+    if (cart.has(i)) {
+        cart.delete(i);
+    } else {
+        cart.add(i);
+    }
+
+    renderMarketplace();
+    renderHerd();
 });
 
-// Update calculations when inputs change
-document.addEventListener('input', render);
+// Marketplace filters
+
+['coat', 'region', 'budget'].forEach(id => {
+    $(id).addEventListener('input', renderMarketplace);
+    $(id).addEventListener('change', renderMarketplace);
+});
+
+// Herd calculator
+
+$('cows').addEventListener('input', renderHerd);
+
+// Wholesale calculator
+
+$('weekly').addEventListener('input', renderWholesale);
+
+// Cloud calculator
+
+['host', 'message', 'volume'].forEach(id => {
+    $(id).addEventListener('input', renderCloudCosts);
+    $(id).addEventListener('change', renderCloudCosts);
+});
+
+$('extras').addEventListener('change', renderCloudCosts);
 
 // Currency switch
+
 $('currency').onclick = () => {
     ssp = !ssp;
     render();
 };
 
 // ======================================================
-// PREPARE CUSTOMER INQUIRIES
+// PREPARE CUSTOMER INQUIRY
 // ======================================================
 
 function prepare(text, type) {
@@ -243,12 +348,12 @@ function prepare(text, type) {
     $('order').hidden = false;
 
     cloudStatus.textContent =
-        'Review your demonstration inquiry before submitting.';
+        'Review your inquiry before submitting.';
 
     cloudStatus.style.color = 'inherit';
 
     submitButton.disabled = false;
-    submitButton.textContent = 'Submit inquiry to cloud';
+    submitButton.textContent = 'Submit inquiry';
 
     $('order').scrollIntoView({
         behavior: 'smooth'
@@ -256,13 +361,13 @@ function prepare(text, type) {
 }
 
 // ======================================================
-// HERD PURCHASE INQUIRY
+// HERD INQUIRY
 // ======================================================
 
 $('herdOrder').onclick = () => {
 
     if (!cart.size && !qty('cows')) {
-        alert('Select at least one animal.');
+        alert('Please select at least one animal.');
         return;
     }
 
@@ -276,22 +381,26 @@ $('herdOrder').onclick = () => {
         return;
     }
 
-    let details =
-        'JCD DEMO HERD INQUIRY\n\n' +
+    const selected = [...cart].map(i =>
+        cattle[i][0] + ' — ' + money(cattle[i][2])
+    ).join('\n');
 
-        [...cart].map(i =>
-            cattle[i][0] + ' — ' + money(cattle[i][2])
-        ).join('\n') +
+    const details =
+        'JUNUB CATTLE DEALERSHIP\n' +
+        'HERD INQUIRY\n\n' +
+
+        selected +
 
         '\nStandard cows: ' + qty('cows') +
 
         '\n' + $('herdTotal').textContent +
 
-        '\nDestination: ' + $('destination').value.trim() +
+        '\nDestination: ' +
+        $('destination').value.trim() +
 
         '\nCurrency: ' + (ssp ? 'SSP' : 'USD') +
 
-        '\n\nAcademic demonstration only.';
+        '\n\nDemonstration inquiry. No actual purchase.';
 
     prepare(details, 'herd');
 };
@@ -307,8 +416,9 @@ $('beefOrder').onclick = () => {
         return;
     }
 
-    let details =
-        'JCD DEMO WHOLESALE INQUIRY\n\n' +
+    const details =
+        'JUNUB CATTLE DEALERSHIP\n' +
+        'WHOLESALE INQUIRY\n\n' +
 
         'Market: ' + $('marketName').value +
 
@@ -318,7 +428,7 @@ $('beefOrder').onclick = () => {
 
         '\nCurrency: ' + (ssp ? 'SSP' : 'USD') +
 
-        '\n\nAcademic demonstration only.';
+        '\n\nDemonstration inquiry. No actual purchase.';
 
     prepare(details, 'wholesale');
 };
@@ -338,14 +448,13 @@ submitButton.onclick = async () => {
         return;
     }
 
-    // Check whether Firebase has loaded
     if (!window.JunubCloud) {
 
         cloudStatus.style.color = '#b45309';
 
         cloudStatus.textContent =
-            'Firebase is not available yet. ' +
-            'Please wait a moment or refresh the page.';
+            'Cloud services are not available yet. ' +
+            'Please wait or refresh the page.';
 
         return;
     }
@@ -358,48 +467,41 @@ submitButton.onclick = async () => {
     cloudStatus.style.color = 'inherit';
 
     cloudStatus.textContent =
-        'Connecting securely to Firebase...';
+        'Connecting securely to cloud services...';
 
     try {
 
-        // Authenticate the customer
         await window.JunubCloud.connectCustomer();
 
         cloudStatus.textContent =
-            'Saving your inquiry to Cloud Firestore...';
+            'Saving your inquiry...';
 
-        // Submit inquiry to Firebase
         const referenceId =
             await window.JunubCloud.submitInquiry(
                 order,
                 orderType
             );
 
-        // Confirm successful submission
         cloudStatus.style.color = '#15803d';
 
         cloudStatus.textContent =
-            'Inquiry successfully submitted!\n' +
+            '✓ Inquiry successfully submitted!\n' +
             'Reference ID: ' + referenceId + '\n' +
             'Status: Pending\n' +
-            'This is an academic demonstration request.';
+            'Track your inquiry in My Inquiries.';
 
-        submitButton.textContent = 'Inquiry submitted';
+        submitButton.textContent = '✓ Inquiry submitted';
 
         console.log(
-            'Junub inquiry saved successfully:',
+            'Junub inquiry saved:',
             referenceId
         );
 
-        // Automatically refresh customer dashboard
         loadCustomerDashboard();
 
     } catch (error) {
 
-        console.error(
-            'Firebase submission error:',
-            error
-        );
+        console.error('Firebase submission error:', error);
 
         cloudStatus.style.color = '#b91c1c';
 
@@ -409,8 +511,7 @@ submitButton.onclick = async () => {
             '\nPlease check your connection and try again.';
 
         submitButton.disabled = false;
-
-        submitButton.textContent = 'Retry cloud submission';
+        submitButton.textContent = 'Retry submission';
 
     } finally {
 
@@ -419,25 +520,22 @@ submitButton.onclick = async () => {
 };
 
 // ======================================================
-// DOWNLOAD INQUIRY
+// DOWNLOAD FUNCTION
 // ======================================================
 
-$('download').onclick = () => {
+function downloadText(content, filename) {
 
-    if (!order) {
-        return;
-    }
-
-    let url = URL.createObjectURL(
-        new Blob([order], {
-            type: 'text/plain'
-        })
+    const file = new Blob(
+        [content],
+        { type: 'text/plain' }
     );
 
-    let link = document.createElement('a');
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement('a');
 
     link.href = url;
-    link.download = 'jcd-demo-inquiry.txt';
+    link.download = filename;
 
     link.click();
 
@@ -445,13 +543,24 @@ $('download').onclick = () => {
         () => URL.revokeObjectURL(url),
         1000
     );
+}
+
+$('download').onclick = () => {
+
+    if (!order) {
+        return;
+    }
+
+    downloadText(
+        order,
+        'JCD-' + orderType + '-inquiry.txt'
+    );
 };
 
 // ======================================================
 // CUSTOMER DASHBOARD
 // ======================================================
 
-// Format Firestore submission dates
 function formatOrderDate(timestamp) {
 
     if (!timestamp) {
@@ -484,67 +593,52 @@ function formatOrderDate(timestamp) {
 }
 
 // ======================================================
-// UPDATE DASHBOARD STATISTICS
+// DASHBOARD STATISTICS
 // ======================================================
 
 function updateDashboardStats(orders) {
 
-    const total = orders.length;
+    $('totalOrders').textContent =
+        orders.length;
 
-    const herd = orders.filter(
-        item => item.type === 'herd'
-    ).length;
+    $('totalHerd').textContent =
+        orders.filter(
+            item => item.type === 'herd'
+        ).length;
 
-    const wholesale = orders.filter(
-        item => item.type === 'wholesale'
-    ).length;
+    $('totalWholesale').textContent =
+        orders.filter(
+            item => item.type === 'wholesale'
+        ).length;
 
-    const pending = orders.filter(
-        item => item.status === 'pending'
-    ).length;
-
-    $('totalOrders').textContent = total;
-
-    $('totalHerd').textContent = herd;
-
-    $('totalWholesale').textContent = wholesale;
-
-    $('totalPending').textContent = pending;
+    $('totalPending').textContent =
+        orders.filter(
+            item => item.status === 'pending'
+        ).length;
 }
 
 // ======================================================
-// CREATE CUSTOMER INQUIRY CARD
+// CREATE INQUIRY CARD
 // ======================================================
 
 function createInquiryCard(item) {
 
-    // Main inquiry card
     const card = document.createElement('article');
-
     card.className = 'inquiry-card';
 
-    // Card header
     const header = document.createElement('div');
-
     header.className = 'dashboard-header';
 
-    // Inquiry title
     const title = document.createElement('h3');
 
     if (item.type === 'wholesale') {
-
         title.textContent = 'Wholesale inquiry';
-
     } else if (item.type === 'herd') {
-
         title.textContent = 'Herd inquiry';
-
     } else {
-
         title.textContent = 'Customer inquiry';
     }
 
-    // Validate inquiry status
     const allowedStatuses = [
         'pending',
         'approved',
@@ -556,7 +650,6 @@ function createInquiryCard(item) {
         ? item.status
         : 'unknown';
 
-    // Create status badge
     const badge = document.createElement('span');
 
     badge.className =
@@ -569,6 +662,7 @@ function createInquiryCard(item) {
     header.append(title, badge);
 
     // Reference number
+
     const reference = document.createElement('p');
 
     reference.className = 'inquiry-meta';
@@ -577,6 +671,7 @@ function createInquiryCard(item) {
         'Reference ID: ' + item.id;
 
     // Submission date
+
     const date = document.createElement('p');
 
     date.className = 'inquiry-meta';
@@ -584,7 +679,14 @@ function createInquiryCard(item) {
     date.textContent =
         'Submitted: ' + formatOrderDate(item.createdAt);
 
-    // Inquiry details
+    // Expandable inquiry details
+
+    const expandable = document.createElement('details');
+
+    const summary = document.createElement('summary');
+
+    summary.textContent = 'View inquiry details';
+
     const details = document.createElement('pre');
 
     details.textContent =
@@ -592,20 +694,31 @@ function createInquiryCard(item) {
             ? item.details
             : 'No inquiry details available.';
 
-    // Academic demonstration notice
-    const notice = document.createElement('p');
+    expandable.append(summary, details);
 
-    notice.className = 'inquiry-meta';
+    // Status explanation
 
-    notice.textContent =
-        'Academic demonstration · No actual purchase';
+    const explanation = document.createElement('p');
 
-    // Download individual inquiry
+    explanation.className = 'inquiry-meta';
+
+    const statusMessages = {
+        pending: 'Your inquiry is awaiting review.',
+        approved: 'Your demonstration inquiry has been approved.',
+        completed: 'Your demonstration inquiry has been completed.',
+        rejected: 'Your inquiry was not approved.',
+        unknown: 'The inquiry status is unavailable.'
+    };
+
+    explanation.textContent = statusMessages[status];
+
+    // Download button
+
     const downloadButton = document.createElement('button');
 
     downloadButton.type = 'button';
 
-    downloadButton.textContent = 'Download this inquiry';
+    downloadButton.textContent = 'Download inquiry';
 
     downloadButton.onclick = () => {
 
@@ -613,38 +726,22 @@ function createInquiryCard(item) {
             'JUNUB CATTLE DEALERSHIP\n\n' +
             'Reference ID: ' + item.id + '\n' +
             'Status: ' + status + '\n' +
-            'Submitted: ' + formatOrderDate(item.createdAt) +
+            'Submitted: ' +
+            formatOrderDate(item.createdAt) +
             '\n\n' + details.textContent;
 
-        const file = new Blob(
-            [content],
-            { type: 'text/plain' }
-        );
-
-        const url = URL.createObjectURL(file);
-
-        const link = document.createElement('a');
-
-        link.href = url;
-
-        link.download =
-            'JCD-inquiry-' + item.id + '.txt';
-
-        link.click();
-
-        setTimeout(
-            () => URL.revokeObjectURL(url),
-            1000
+        downloadText(
+            content,
+            'JCD-inquiry-' + item.id + '.txt'
         );
     };
 
-    // Assemble the inquiry card
     card.append(
         header,
         reference,
         date,
-        details,
-        notice,
+        explanation,
+        expandable,
         downloadButton
     );
 
@@ -659,32 +756,40 @@ function displayCustomerOrders(orders) {
 
     const container = $('customerOrders');
 
-    // Remove previous displayed records
     container.replaceChildren();
 
-    // Display message if no inquiries exist
     if (orders.length === 0) {
 
-        const message = document.createElement('p');
+        const message = document.createElement('article');
 
-        message.className = 'dashboard-message';
+        const title = document.createElement('h3');
 
-        message.textContent =
-            'You have not submitted any inquiries yet. ' +
-            'Explore the cattle marketplace or prepare ' +
+        title.textContent = 'Your inquiry history is empty';
+
+        const text = document.createElement('p');
+
+        text.textContent =
+            'Explore the marketplace or prepare ' +
             'a wholesale inquiry to get started.';
+
+        const link = document.createElement('a');
+
+        link.href = '#market';
+        link.className = 'btn';
+        link.textContent = 'Explore cattle →';
+
+        message.append(title, text, link);
 
         container.append(message);
 
         return;
     }
 
-    // Display each customer inquiry
     orders.forEach(item => {
 
-        const card = createInquiryCard(item);
-
-        container.append(card);
+        container.append(
+            createInquiryCard(item)
+        );
     });
 }
 
@@ -694,12 +799,10 @@ function displayCustomerOrders(orders) {
 
 async function loadCustomerDashboard() {
 
-    // Check whether dashboard exists
     if (!$('dashboard')) {
         return;
     }
 
-    // Prevent overlapping database requests
     if (loadingOrders) {
 
         dashboardNeedsRefresh = true;
@@ -708,70 +811,49 @@ async function loadCustomerDashboard() {
     }
 
     const statusMessage = $('dashboardStatus');
-
     const refreshButton = $('refreshOrders');
 
-    // Check Firebase availability
     if (!window.JunubCloud) {
 
         statusMessage.style.color = '#b45309';
 
         statusMessage.textContent =
-            'Waiting for Firebase cloud services. ' +
-            'If this continues, refresh the page.';
+            'Waiting for cloud services. ' +
+            'Please refresh if this continues.';
 
         return;
     }
 
     loadingOrders = true;
-
     dashboardNeedsRefresh = false;
 
     refreshButton.disabled = true;
-
-    refreshButton.textContent = 'Loading inquiries...';
+    refreshButton.textContent = 'Loading...';
 
     statusMessage.style.color = 'inherit';
 
     statusMessage.textContent =
-        'Connecting to Google Cloud Firestore...';
+        'Retrieving your inquiries...';
 
     try {
 
-        // Authenticate customer
         await window.JunubCloud.connectCustomer();
 
-        statusMessage.textContent =
-            'Retrieving your saved inquiries...';
-
-        // Retrieve herd and wholesale inquiries
         const orders =
             await window.JunubCloud.getCustomerOrders();
 
-        // Update dashboard statistics
         updateDashboardStats(orders);
 
-        // Display inquiry history
         displayCustomerOrders(orders);
 
-        // Display successful connection message
         statusMessage.style.color = '#15803d';
 
-        if (orders.length === 0) {
-
-            statusMessage.textContent =
-                'Connected to Google Cloud Firestore. ' +
-                'No inquiries found for this customer.';
-
-        } else {
-
-            statusMessage.textContent =
-                'Successfully connected to Google Cloud Firestore. ' +
-                orders.length +
-                (orders.length === 1
-                    ? ' inquiry retrieved.'
-                    : ' inquiries retrieved.');
-        }
+        statusMessage.textContent =
+            '✓ Connected to Google Cloud Firestore · ' +
+            orders.length +
+            (orders.length === 1
+                ? ' inquiry retrieved'
+                : ' inquiries retrieved');
 
         console.log(
             'Customer dashboard loaded:',
@@ -790,8 +872,7 @@ async function loadCustomerDashboard() {
 
         statusMessage.textContent =
             'Unable to refresh your inquiry history. ' +
-            'Error: ' + (error.code || error.message) +
-            '. Previously displayed information may be outdated. ' +
+            'Previously displayed information may be outdated. ' +
             'Please try again.';
 
     } finally {
@@ -799,11 +880,8 @@ async function loadCustomerDashboard() {
         loadingOrders = false;
 
         refreshButton.disabled = false;
-
         refreshButton.textContent = 'Refresh inquiries';
 
-        // Refresh again if an inquiry was submitted
-        // while a previous request was still running
         if (dashboardNeedsRefresh) {
 
             dashboardNeedsRefresh = false;
@@ -814,16 +892,12 @@ async function loadCustomerDashboard() {
 }
 
 // ======================================================
-// DASHBOARD REFRESH BUTTON
+// DASHBOARD REFRESH
 // ======================================================
 
-if ($('refreshOrders')) {
-
-    $('refreshOrders').onclick = () => {
-
-        loadCustomerDashboard();
-    };
-}
+$('refreshOrders').onclick = () => {
+    loadCustomerDashboard();
+};
 
 // ======================================================
 // FIREBASE READY EVENT
@@ -840,26 +914,20 @@ window.addEventListener('junubCloudReady', () => {
 // INITIALIZE APPLICATION
 // ======================================================
 
-// Display marketplace and calculators
 render();
 
-// Load dashboard if Firebase is already available
 if (window.JunubCloud) {
 
     loadCustomerDashboard();
 
 } else {
 
-    if ($('dashboardStatus')) {
-
-        $('dashboardStatus').textContent =
-            'Waiting for Firebase cloud services...';
-    }
+    $('dashboardStatus').textContent =
+        'Waiting for Firebase cloud services...';
 }
 
-console.log('Junub Cattle Dealership application loaded');
-
-console.log('Customer dashboard initialized');
+console.log('Junub Cattle Dealership initialized');
+console.log('Marketplace and customer dashboard ready');
 
 // ======================================================
 // END OF APPLICATION
